@@ -67,8 +67,9 @@ Semua ukuran diturunkan dari satu set token di `ui/theme/Tokens.qml` (singleton)
 |--------------------|-------|--------------------------------------------------|
 | `cell`             | 70    | sisi satu sel grid                               |
 | `gap`              | 10    | jarak antar tile (horizontal = vertikal)         |
-| `padding`          | 12    | padding popup                                    |
-| `popupWidth`       | 4·cell + 3·gap + 2·padding = **334** |                   |
+| `padding`          | 6     | padding popup (dialog Plasma menambah margin sendiri) |
+| `popupWidth`       | 4·cell + 3·gap + 2·padding = **322** |                   |
+| `popupHeight`      | 5·cell + 4·gap + 2·padding = **402** |                   |
 | `radiusModule`     | 24    | tile 2×1, 2×2, 4×1                               |
 | `radiusSmall`      | cell/2 | tile 1×1 → lingkaran / kapsul                    |
 | `toggleSize`       | 32    | tombol bulat di dalam modul                      |
@@ -112,8 +113,10 @@ Tile sendiri semi-transparan di atas blur itu. Plasma tidak bisa mem-blur per ti
 Aturan:
 1. **Press**: tile mengecil ke 0.96 saat ditekan, kembali dengan `fast`.
 2. **Toggle**: warna lingkaran *cross-fade* dari `toggleOff` → `toggleOn` (`ColorAnimation`), bukan lompat.
-3. **Halaman detail**: `StackView` — halaman baru masuk dengan opacity 0→1 + scale 0.94→1 dari
-   arah tile yang diklik; halaman lama fade 1→0. Tinggi popup dianimasikan bersamaan (`page`).
+3. **Halaman detail**: `StackView` — halaman baru masuk dengan opacity 0→1 + scale 0.94→1;
+   halaman lama fade 1→0 + scale 1→1.04. Ukuran popup **tetap** (tidak di-resize saat pindah
+   halaman): me-resize window popup per frame di Wayland terlihat patah-patah, jadi daftar
+   panjang di halaman detail di-scroll di dalam ukuran yang sama.
 4. **Slider**: knob membesar sedikit saat di-drag; nilai yang berubah dari luar (mis. tombol volume
    keyboard) dianimasikan `normal`, nilai dari drag langsung mengikuti jari tanpa delay.
 5. **Buka popup**: tile muncul dengan fade + naik 6px, stagger 15ms per tile (bisa dimatikan).
@@ -178,12 +181,11 @@ KdeControlPanelTahoe/
 │           │   ├── ConnectivityTile.qml
 │           │   ├── NowPlayingTile.qml
 │           │   ├── FocusTile.qml
-│           │   ├── StageManagerTile.qml
-│           │   ├── ScreenMirroringTile.qml
-│           │   ├── DisplayTile.qml
-│           │   └── SoundTile.qml
+│           │   ├── IconTile.qml        # 1×1: Stage Manager, Screen Mirroring
+│           │   └── SliderTile.qml      # 4×1: Display, Sound
 │           ├── pages/
 │           │   ├── HomePage.qml        # grid tile
+│           │   ├── DetailPage.qml      # halaman generik (M0), diganti per fitur mulai M1
 │           │   ├── WifiPage.qml
 │           │   ├── BluetoothPage.qml
 │           │   ├── AirDropPage.qml
@@ -195,7 +197,8 @@ KdeControlPanelTahoe/
 ├── scripts/
 │   ├── install.sh                # kpackagetool6 --install / --upgrade
 │   ├── reload.sh                 # restart plasmashell dengan aman
-│   ├── preview.sh                # plasmoidviewer (tanpa ganggu panel)
+│   ├── preview.sh                # plasmoidviewer / plasmawindowed (tanpa ganggu panel)
+│   ├── lint.sh                   # qmllint semua file QML
 │   └── package.sh                # buat .plasmoid untuk KDE Store
 ├── po/                           # terjemahan
 ├── docs/DESIGN.md
