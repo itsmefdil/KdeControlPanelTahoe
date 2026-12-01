@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Templates as T
-import org.kde.kirigami as Kirigami
 import "../theme"
 
 // Thick capsule slider with the icon drawn inside the track (macOS style).
@@ -68,14 +67,13 @@ T.Slider {
             color: Tokens.sliderFill
         }
 
-        Kirigami.Icon {
+        Glyph {
             id: icon
             x: Math.round((parent.height - width) / 2)
             anchors.verticalCenter: parent.verticalCenter
             width: Math.round(parent.height * 0.58)
             height: width
-            source: Icons.src(control.iconName)
-            isMask: true
+            name: control.iconName
             // Icon sits on top of the fill once the fill covers it.
             color: fill.width >= icon.x + icon.width ? Tokens.sliderIconOnFill : Tokens.textColor
             z: 2

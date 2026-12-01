@@ -52,12 +52,11 @@ PageFrame {
                 color: Tokens.toggleOff
                 visible: cover.status !== Image.Ready
 
-                Kirigami.Icon {
+                Glyph {
                     anchors.centerIn: parent
                     width: Math.round(parent.width * 0.45)
                     height: width
-                    source: Icons.src("music")
-                    isMask: true
+                    name: "music"
                     color: Tokens.textSecondary
                 }
             }
@@ -221,12 +220,11 @@ PageFrame {
         topPadding: Tokens.px(60)
         spacing: Tokens.spacing
 
-        Kirigami.Icon {
+        Glyph {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Tokens.px(40)
             height: width
-            source: Icons.src("music")
-            isMask: true
+            name: "music"
             color: Tokens.textSecondary
         }
         PC3.Label {

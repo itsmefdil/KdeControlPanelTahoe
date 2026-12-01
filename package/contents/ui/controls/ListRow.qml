@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
 import "../theme"
 
@@ -62,12 +61,11 @@ Item {
         color: row.active ? Tokens.accentColor : Tokens.toggleOff
         Behavior on color { ColorAnimation { duration: Tokens.normal } }
 
-        Kirigami.Icon {
+        Glyph {
             anchors.centerIn: parent
             width: Math.round(parent.width * 0.55)
             height: width
-            source: Icons.src(row.iconName || row.fallbackIcon)
-            isMask: true
+            name: row.iconName || row.fallbackIcon
             color: row.active ? Tokens.iconOn : Tokens.textColor
         }
     }

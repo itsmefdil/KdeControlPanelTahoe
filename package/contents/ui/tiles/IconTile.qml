@@ -15,12 +15,11 @@ GlassTile {
     interactive: true
     accessibleName: title
 
-    Kirigami.Icon {
+    Glyph {
         anchors.centerIn: parent
         width: Tokens.px(24)
         height: width
-        source: Icons.src(tile.iconName)
-        isMask: true
+        name: tile.iconName
         color: tile.active ? Tokens.iconOn : Tokens.textColor
     }
 

@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import "../theme"
 
 // Flat round icon button (media controls, back button, chevrons).
@@ -39,12 +38,11 @@ Item {
         Behavior on opacity { NumberAnimation { duration: Tokens.fast } }
     }
 
-    Kirigami.Icon {
+    Glyph {
         anchors.centerIn: parent
         width: Math.round(control.size * control.iconRatio)
         height: width
-        source: Icons.src(control.iconName)
-        isMask: true
+        name: control.iconName
         color: control.iconColor
         scale: mouse.pressed ? 0.85 : 1
         Behavior on scale { NumberAnimation { duration: Tokens.fast; easing.type: Easing.OutCubic } }

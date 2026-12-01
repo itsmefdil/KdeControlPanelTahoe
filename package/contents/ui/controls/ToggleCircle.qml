@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import "../theme"
 
 // Round on/off button (Wi-Fi, Bluetooth, Focus …). Color cross-fades between states.
@@ -51,12 +50,11 @@ Item {
         Behavior on color { ColorAnimation { duration: Tokens.normal; easing.type: Easing.OutCubic } }
         Behavior on scale { NumberAnimation { duration: Tokens.fast; easing.type: Easing.OutCubic } }
 
-        Kirigami.Icon {
+        Glyph {
             anchors.centerIn: parent
             width: Math.round(control.size * 0.5)
             height: width
-            source: Icons.src(control.iconName)
-            isMask: true
+            name: control.iconName
             color: control.checked ? Tokens.iconOn : Tokens.textColor
         }
     }

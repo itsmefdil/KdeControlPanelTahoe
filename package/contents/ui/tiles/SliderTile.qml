@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
 import "../controls"
 import "../theme"
@@ -38,16 +37,15 @@ GlassTile {
             font.weight: Font.DemiBold
         }
 
-        Kirigami.Icon {
+        Glyph {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             width: Tokens.px(14)
             height: width
-            source: Icons.src("chevron-right")
-            isMask: true
+            name: "chevron-right"
             color: Tokens.textSecondary
             visible: tile.pageName.length > 0
-            opacity: headerMouse.containsMouse ? 1 : 0.6
+            opacity: (headerMouse.containsMouse ? 1 : 0.6) * color.a
             Behavior on opacity { NumberAnimation { duration: Tokens.fast } }
         }
 

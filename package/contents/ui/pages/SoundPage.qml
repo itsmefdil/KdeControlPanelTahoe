@@ -72,10 +72,15 @@ PageFrame {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Tokens.px(24)
                 height: width
-                // Application logos stay colored (theme icon); the bundled glyph is the fallback.
-                source: streamRow.appIcon || Icons.src("music")
-                isMask: !streamRow.appIcon
-                color: Tokens.textColor
+                // Application logo, colored, from the icon theme.
+                source: streamRow.appIcon
+                visible: streamRow.appIcon.length > 0
+            }
+
+            Glyph {
+                anchors.fill: appIconItem
+                name: "music"
+                visible: !appIconItem.visible
             }
 
             PC3.Label {

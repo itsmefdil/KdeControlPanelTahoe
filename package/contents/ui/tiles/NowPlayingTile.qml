@@ -36,12 +36,11 @@ GlassTile {
                 color: Tokens.toggleOff
                 visible: cover.status !== Image.Ready
 
-                Kirigami.Icon {
+                Glyph {
                     anchors.centerIn: parent
                     width: Math.round(parent.width * 0.5)
                     height: width
-                    source: Icons.src("music")
-                    isMask: true
+                    name: "music"
                     color: Tokens.textSecondary
                 }
             }
@@ -118,12 +117,11 @@ GlassTile {
         spacing: Tokens.spacingSmall
         visible: !tile.hasPlayer
 
-        Kirigami.Icon {
+        Glyph {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Tokens.px(32)
             height: width
-            source: Icons.src("music")
-            isMask: true
+            name: "music"
             color: Tokens.textSecondary
         }
         PC3.Label {
