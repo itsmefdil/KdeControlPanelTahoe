@@ -133,8 +133,9 @@ Rules:
 - The home grid loads **synchronously** — no empty flash when the popup opens.
 - Detail pages are created **on demand** when pushed and destroyed when popped.
 - Backends are created **once** and shared by tiles and pages (no duplicated models).
-- State comes from reactive models / D-Bus. Shell commands (`Exec.qml`) are only used for one-shot
-  actions and reads (e.g. applying a color scheme), never for periodic polling.
+- State comes from reactive models / D-Bus (`org.kde.plasma.workspace.dbus`). Shell commands
+  (`Exec.qml`) are only used for one-shot actions and reads that have no D-Bus/QML API (color
+  schemes, `kdeconnect-cli`), never for periodic polling.
 
 ---
 
@@ -165,7 +166,9 @@ KdeControlPanelTahoe/
 │           ├── main.qml          # PlasmoidItem, config → tokens
 │           ├── CompactRepresentation.qml   # panel icon
 │           ├── FullRepresentation.qml      # StackView + page transitions
-│           ├── config/ConfigAppearance.qml # settings page
+│           ├── config/
+│           │   ├── ConfigAppearance.qml    # settings: scale, opacity, animations
+│           │   └── ConfigTiles.qml         # settings: which tiles, Stage Manager effect
 │           ├── theme/
 │           │   ├── qmldir
 │           │   └── Tokens.qml    # singleton: sizes, colors, durations
@@ -183,6 +186,7 @@ KdeControlPanelTahoe/
 │           ├── backends/         # non-visual wrappers, one per feature
 │           │   ├── Backends.qml        # creates and shares all backends
 │           │   ├── Exec.qml            # one-shot shell command helper
+│           │   ├── DesktopBackend.qml  # Stage Manager / Screen Mirroring (D-Bus)
 │           │   ├── NetworkBackend.qml
 │           │   ├── BluetoothBackend.qml
 │           │   ├── KdeConnectBackend.qml
@@ -205,7 +209,6 @@ KdeControlPanelTahoe/
 │           │   ├── FocusPage.qml
 │           │   ├── DisplayPage.qml
 │           │   └── SoundPage.qml
-│           └── mock/             # stand-ins for features not implemented yet
 ├── scripts/
 │   ├── install.sh                # kpackagetool6 --install / --upgrade
 │   ├── reload.sh                 # install + restart plasmashell
@@ -219,15 +222,17 @@ KdeControlPanelTahoe/
 ```
 
 **Backend ↔ tile separation**: tiles only read properties and call functions on a backend
-(`backend.enabled`, `backend.toggle()`). The UI can therefore be developed against `mock/`
-objects without real Wi-Fi/Bluetooth, and a backend can be replaced without touching the UI.
+(`backend.enabled`, `backend.toggle()`). A backend can be replaced — or stubbed with a plain
+`QtObject` exposing the same properties — without touching the UI. (M0 was built entirely on
+such mocks; they were removed as each real backend landed.)
 
 ---
 
 ## 7. Configuration (settings page)
 
 - **Appearance** (done): scale (80–130%), tile opacity, animations on/off, staggered reveal.
-- **Tiles** (planned): show/hide each tile (default = every Tahoe tile).
+- **Tiles** (done): show/hide each tile and the AirDrop row; choose what Stage Manager opens
+  (Overview or Desktop Grid).
 - **Panel icon** (planned): default icon (macOS-style toggles) or a custom icon.
 
 ---
@@ -297,11 +302,24 @@ objects without real Wi-Fi/Bluetooth, and a backend can be replaced without touc
 - `scripts/screenshot.sh` discards captures that are not the preview window (spectacle grabs the
   active window; if focus moved to another app, nothing is saved).
 
+### M4 — Stage Manager, Screen Mirroring, tile settings (done)
+- **DesktopBackend** calls D-Bus directly from QML through `org.kde.plasma.workspace.dbus`
+  (`SessionBus.asyncCall`), no `qdbus` binary needed:
+  - Stage Manager → `org.kde.kglobalaccel /component/kwin invokeShortcut("Overview" | "Grid View")`.
+  - Screen Mirroring → `org.kde.kscreen.osdService showActionSelector()` (the Meta+P picker).
+  - Both close the popup first so the effect or picker is not covered by it.
+- **Night Light** state now comes from `DBus.Properties` on `org.kde.KWin.NightLight` (live), replacing
+  the earlier `qdbus6` reads.
+- **Tile settings**: each tile can be hidden (`Tiles` config page). `HomePage` packs the visible tiles
+  in their default order into the first free slot of the 4-column grid; tiles whose backend is
+  missing are treated as hidden. A gap can only remain where no remaining tile fits. The popup
+  height follows the number of rows used, with a minimum of 4 rows so detail pages keep room.
+- `mock/` is gone: every tile is backed by the real system.
+
 ---
 
 ## 10. Open decisions
 
 1. `cell` size 70px vs 64px — decide after seeing it in the real panel.
 2. Connectivity row clicks follow macOS (circle = toggle, label = detail page).
-3. Stage Manager → KWin Overview; Desktop Grid is an alternative that could be a setting.
-4. Final plugin ID before publishing to the KDE Store.
+3. Final plugin ID before publishing to the KDE Store.

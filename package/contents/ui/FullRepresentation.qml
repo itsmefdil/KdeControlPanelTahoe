@@ -11,7 +11,10 @@ Item {
     id: full
 
     property QtObject backends
+    property var config
     property bool expanded: false
+
+    signal closeRequested()
 
     Layout.preferredWidth: Tokens.popupWidth
     Layout.preferredHeight: Tokens.popupHeight
@@ -100,7 +103,9 @@ Item {
         initialItem: HomePage {
             id: home
             backends: full.backends
+            config: full.config
             onOpenPage: name => full.openPage(name)
+            onCloseRequested: full.closeRequested()
         }
 
         pushEnter: Transition {

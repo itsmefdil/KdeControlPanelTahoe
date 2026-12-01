@@ -4,8 +4,8 @@ A KDE Plasma 6 panel plasmoid in the style of the **macOS Tahoe Control Center**
 Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Stage Manager,
 Screen Mirroring, Display and Sound — with smooth motion and a tidy grid.
 
-> Status: **M3** — Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Sound and Display
-> control the real system. Stage Manager and Screen Mirroring are still **mocked**.
+> Status: **M4** — every tile controls the real system; tiles can be shown/hidden in the settings.
+> Next: M5 polish (keyboard navigation, translations, packaging).
 > See [docs/DESIGN.md](docs/DESIGN.md) for the design and milestones.
 
 ## Requirements
@@ -36,7 +36,7 @@ After the first install: right-click the panel → *Add Widgets…* → search f
 - `package/contents/ui/pages/` — the home grid and the detail pages.
 - `package/contents/ui/backends/` — one backend per feature, plus `Backends.qml` which creates them.
   System backends load optionally: if a package is missing (e.g. KDE Connect) its tile is hidden
-  and the plasmoid keeps working. Features not implemented yet use `mock/`.
+  and the plasmoid keeps working.
 
 ## License
 

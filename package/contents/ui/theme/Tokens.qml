@@ -31,7 +31,7 @@ QtObject {
 
     // ── Size ──────────────────────────────────────────────────────────────
     readonly property int columns: 4
-    readonly property int rows: 5
+    property int rows: 5                          // set by HomePage from the tile layout
     readonly property int cell: px(70)
     readonly property int gap: px(10)
     readonly property int padding: px(6)          // Plasma's dialog adds its own margin on top

@@ -1,5 +1,4 @@
 import QtQuick
-import "../mock"
 
 // Single place where backends are created and shared by tiles and pages.
 //
@@ -8,8 +7,7 @@ import "../mock"
 // instead of breaking the whole plasmoid. A missing backend is `null`; tiles and
 // pages must check for that.
 //
-// Real: media, focus (M3), network, bluetooth, kdeconnect (M2), display, sound (M1).
-// Mocked: desktop.
+// Every backend is real (M1–M4); mock/ is no longer used.
 QtObject {
     id: backends
 
@@ -21,7 +19,7 @@ QtObject {
 
     property QtObject media: null
     property QtObject focus: null
-    readonly property QtObject desktop: MockDesktop {}
+    property QtObject desktop: null
 
     function load(file) {
         const component = Qt.createComponent(Qt.resolvedUrl(file));
@@ -40,5 +38,6 @@ QtObject {
         sound = load("SoundBackend.qml");
         media = load("MediaBackend.qml");
         focus = load("FocusBackend.qml");
+        desktop = load("DesktopBackend.qml");
     }
 }

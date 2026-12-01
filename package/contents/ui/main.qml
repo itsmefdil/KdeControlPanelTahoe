@@ -14,6 +14,12 @@ PlasmoidItem {
     Binding { target: Tokens; property: "tileOpacity"; value: Plasmoid.configuration.tileOpacity / 100 }
     Binding { target: Tokens; property: "animationsEnabled"; value: Plasmoid.configuration.animations }
     Binding { target: Tokens; property: "revealEnabled"; value: Plasmoid.configuration.revealAnimation }
+    Binding {
+        target: root.backends.desktop
+        when: !!root.backends.desktop
+        property: "overviewShortcut"
+        value: Plasmoid.configuration.stageManagerEffect || "Overview"
+    }
 
     Plasmoid.icon: "preferences-system"
     toolTipMainText: i18n("Control Center")
@@ -28,6 +34,8 @@ PlasmoidItem {
 
     fullRepresentation: FullRepresentation {
         backends: root.backends
+        config: Plasmoid.configuration
         expanded: root.expanded
+        onCloseRequested: root.expanded = false
     }
 }

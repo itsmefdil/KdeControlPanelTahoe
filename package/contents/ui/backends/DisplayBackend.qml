@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.kcmutils as KCMUtils
 import org.kde.plasma.private.brightnesscontrolplugin
+import org.kde.plasma.workspace.dbus as DBus
 
 // Real display backend: screen brightness (PowerDevil), Night Light (KWin),
 // Dark Mode (switches between a light and a dark color scheme).
@@ -80,8 +81,15 @@ QtObject {
 
     // ── Night Light ───────────────────────────────────────────────────────
     // NightLightInhibitor is a singleton shared with the built-in brightness applet.
-    property bool nightLightAvailable: false
-    property bool nightLightConfigured: false
+    // KWin's Night Light state, live over D-Bus (no polling).
+    readonly property var nightLightProps: DBus.Properties {
+        busType: DBus.BusType.Session
+        service: "org.kde.KWin.NightLight"
+        path: "/org/kde/KWin/NightLight"
+        iface: "org.kde.KWin.NightLight"
+    }
+    readonly property bool nightLightAvailable: nightLightProps.properties.available === true
+    readonly property bool nightLightConfigured: nightLightProps.properties.enabled === true
     readonly property bool nightLight: nightLightConfigured && !NightLightInhibitor.inhibited
 
     function toggleNightLight() {
@@ -140,9 +148,6 @@ QtObject {
             }
             schemes = list;
         });
-        const nl = "qdbus6 org.kde.KWin.NightLight /org/kde/KWin/NightLight org.kde.KWin.NightLight.";
-        exec.run(nl + "available", (code, out) => nightLightAvailable = code === 0 && out === "true");
-        exec.run(nl + "enabled", (code, out) => nightLightConfigured = code === 0 && out === "true");
     }
 
     function openSettings() {

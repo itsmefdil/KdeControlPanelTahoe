@@ -25,4 +25,42 @@
       <default>true</default>
     </entry>
   </group>
+  <group name="Tiles">
+    <entry name="showConnectivity" type="Bool">
+      <label>Show the Wi-Fi / Bluetooth / AirDrop module</label>
+      <default>true</default>
+    </entry>
+    <entry name="showAirDrop" type="Bool">
+      <label>Show the AirDrop (KDE Connect) row</label>
+      <default>true</default>
+    </entry>
+    <entry name="showNowPlaying" type="Bool">
+      <label>Show the Now Playing tile</label>
+      <default>true</default>
+    </entry>
+    <entry name="showFocus" type="Bool">
+      <label>Show the Focus tile</label>
+      <default>true</default>
+    </entry>
+    <entry name="showStageManager" type="Bool">
+      <label>Show the Stage Manager tile</label>
+      <default>true</default>
+    </entry>
+    <entry name="showScreenMirroring" type="Bool">
+      <label>Show the Screen Mirroring tile</label>
+      <default>true</default>
+    </entry>
+    <entry name="showDisplay" type="Bool">
+      <label>Show the Display slider</label>
+      <default>true</default>
+    </entry>
+    <entry name="showSound" type="Bool">
+      <label>Show the Sound slider</label>
+      <default>true</default>
+    </entry>
+    <entry name="stageManagerEffect" type="String">
+      <label>KWin effect opened by the Stage Manager tile: Overview or Grid View</label>
+      <default>Overview</default>
+    </entry>
+  </group>
 </kcfg>
