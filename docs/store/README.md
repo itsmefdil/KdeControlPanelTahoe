@@ -1,6 +1,7 @@
 # KDE Store listing
 
-Material for the product page on [store.kde.org](https://store.kde.org).
+Material for the product page on the KDE Store:
+**https://store.kde.org/p/2383247** (same product: https://www.opendesktop.org/p/2383247/).
 
 | Field | Value |
 |-------|-------|

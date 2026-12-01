@@ -4,6 +4,9 @@ A KDE Plasma 6 panel plasmoid in the style of the **macOS Tahoe Control Center**
 Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Stage Manager,
 Screen Mirroring, Display and Sound — with smooth motion and a tidy grid.
 
+[![KDE Store](https://img.shields.io/badge/KDE%20Store-Control%20Panel%20Tahoe-1d99f3?logo=kde&logoColor=white)](https://store.kde.org/p/2383247)
+[![Latest release](https://img.shields.io/github/v/release/itsmefdil/KdeControlPanelTahoe)](https://github.com/itsmefdil/KdeControlPanelTahoe/releases/latest)
+
 ![Home grid, Wi-Fi page and Now Playing page](docs/screenshots/overview.png)
 
 <sub>Screenshots use made-up demo data (`scripts/screenshot.sh --demo`).</sub>
@@ -27,7 +30,11 @@ A tile whose system component is not installed is hidden automatically.
 
 ## Install
 
-Download the `.plasmoid` from the [latest release](https://github.com/itsmefdil/KdeControlPanelTahoe/releases/latest)
+**From Plasma**: right-click the panel → *Add Widgets…* → *Get New Widgets…* →
+*Download New Plasma Widgets* → search for **Control Panel Tahoe**
+([KDE Store page](https://store.kde.org/p/2383247)).
+
+**From GitHub**: download the `.plasmoid` from the [latest release](https://github.com/itsmefdil/KdeControlPanelTahoe/releases/latest)
 and install it:
 
 ```bash
