@@ -11,8 +11,11 @@ Item {
     property int size: Tokens.toggleSize
     property color onColor: Tokens.accentColor
     property string accessibleName: ""
+    // When true, Return/Enter emits detailRequested() instead of toggling (Space still toggles).
+    property bool detailOnReturn: false
 
     signal clicked()
+    signal detailRequested()
 
     implicitWidth: size
     implicitHeight: size
@@ -26,8 +29,11 @@ Item {
 
     activeFocusOnTab: true
     Keys.onPressed: event => {
-        if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+        if (event.key === Qt.Key_Space) {
             control.clicked();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            control.detailOnReturn ? control.detailRequested() : control.clicked();
             event.accepted = true;
         }
     }

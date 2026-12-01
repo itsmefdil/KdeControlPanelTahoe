@@ -22,7 +22,9 @@ Item {
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
         accessibleName: row.title
+        detailOnReturn: true
         onClicked: row.toggled()
+        onDetailRequested: row.detailRequested()
     }
 
     Column {

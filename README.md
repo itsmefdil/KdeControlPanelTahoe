@@ -4,16 +4,54 @@ A KDE Plasma 6 panel plasmoid in the style of the **macOS Tahoe Control Center**
 Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Stage Manager,
 Screen Mirroring, Display and Sound — with smooth motion and a tidy grid.
 
-> Status: **M4** — every tile controls the real system; tiles can be shown/hidden in the settings.
-> Next: M5 polish (keyboard navigation, translations, packaging).
-> See [docs/DESIGN.md](docs/DESIGN.md) for the design and milestones.
+![Home grid, Wi-Fi page and Now Playing page](docs/screenshots/overview.png)
 
-## Requirements
+<sub>Screenshots use made-up demo data (`scripts/screenshot.sh --demo`).</sub>
 
-- KDE Plasma 6.0+ (developed on 6.6)
-- Optional: `plasma-sdk` (for `plasmoidviewer`)
-- Optional, per feature: plasma-nm (Wi-Fi), bluedevil (Bluetooth), KDE Connect (AirDrop).
-  A missing package only hides its tile.
+## Features
+
+| Tile | Backed by | Detail page |
+|------|-----------|-------------|
+| Wi-Fi | NetworkManager (plasma-nm) | networks, connect, inline password, disconnect |
+| Bluetooth | BlueZ (bluedevil) | paired devices, connect/disconnect, battery, pair new device |
+| AirDrop | KDE Connect | reachable devices, send files, ring phone |
+| Now Playing | MPRIS | artwork, seek bar, transport, player picker |
+| Focus | Plasma Do Not Disturb | 1 hour / this evening / tomorrow morning / until off |
+| Stage Manager | KWin Overview or Desktop Grid | — |
+| Screen Mirroring | KScreen display picker (Meta+P) | — |
+| Display | PowerDevil brightness, KWin Night Light | per-monitor brightness, Dark Mode, Night Light |
+| Sound | PipeWire/PulseAudio (plasma-pa) | output device, per-app volume |
+
+Every tile can be hidden in the settings; the remaining tiles are packed into the grid.
+A tile whose system component is not installed is hidden automatically.
+
+## Install
+
+```bash
+scripts/package.sh                                   # → build/KdeControlPanelTahoe-<version>.plasmoid
+kpackagetool6 -t Plasma/Applet -i build/KdeControlPanelTahoe-*.plasmoid
+```
+
+Or from a checkout: `scripts/install.sh`. Then right-click the panel → *Add Widgets…* →
+search for **Control Panel Tahoe** and drag it onto the panel.
+
+Requirements: KDE Plasma 6.0+ (developed on 6.6). Optional per feature: plasma-nm (Wi-Fi),
+bluedevil (Bluetooth), KDE Connect (AirDrop).
+
+## Settings
+
+- **Appearance** — scale (80–130%), tile opacity, animations, staggered reveal when opening.
+- **Tiles** — show/hide each tile and the AirDrop row; Stage Manager opens Overview or Desktop Grid.
+
+## Keyboard
+
+| Key | Action |
+|-----|--------|
+| Tab / Shift+Tab | move between controls |
+| Space | toggle (Wi-Fi, Bluetooth, Focus …) or press a button |
+| Enter | open the detail page of the focused toggle or slider; activate rows and buttons |
+| ← / → | change the focused slider |
+| Esc | back to the grid; on the grid, close the popup |
 
 ## Development
 
@@ -22,21 +60,23 @@ scripts/preview.sh               # open in its own window, the panel is untouche
 scripts/install.sh               # install / upgrade into ~/.local/share/plasma/plasmoids
 scripts/reload.sh                # install + restart plasmashell (to see changes in the panel)
 scripts/lint.sh                  # run qmllint on every QML file
-scripts/screenshot.sh [page]     # screenshot the preview into build/ (home, sound, display, wifi, …)
+scripts/screenshot.sh [page]     # render the popup into build/ (home, wifi, bluetooth, airdrop,
+                                 #   nowplaying, focus, display, sound); --demo for README images
 scripts/package.sh               # build build/KdeControlPanelTahoe-<version>.plasmoid
 ```
 
-After the first install: right-click the panel → *Add Widgets…* → search for **Control Panel Tahoe**.
-
-## Layout
+Layout:
 
 - `package/contents/ui/theme/Tokens.qml` — every size, color and animation duration.
 - `package/contents/ui/controls/` — building blocks (GlassTile, ToggleCircle, TahoeSlider, …).
 - `package/contents/ui/tiles/` — tiles on the home grid.
 - `package/contents/ui/pages/` — the home grid and the detail pages.
 - `package/contents/ui/backends/` — one backend per feature, plus `Backends.qml` which creates them.
-  System backends load optionally: if a package is missing (e.g. KDE Connect) its tile is hidden
-  and the plasmoid keeps working.
+  System backends load optionally: if a package is missing its tile is hidden and the plasmoid
+  keeps working.
+- `dev/demo/` — neutral demo data used only for screenshots; never packaged.
+
+See [docs/DESIGN.md](docs/DESIGN.md) for the design, motion rules and implementation notes.
 
 ## License
 

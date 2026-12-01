@@ -33,6 +33,7 @@ Item {
             if (backends.display) backends.display.refresh();
             if (backends.network) backends.network.scan();
             home.reveal();
+            stack.forceActiveFocus();
         } else if (stack.depth > 1) {
             // Reset to the grid while hidden so the next open starts at home.
             stack.pop(null, QQC2.StackView.Immediate);
@@ -95,10 +96,18 @@ Item {
         }
     }
 
+    // Fixed size, top-left: identical in the panel popup and in a larger preview window.
     QQC2.StackView {
         id: stack
-        anchors.fill: parent
+        x: 0
+        y: 0
+        width: Tokens.popupWidth
+        height: Tokens.popupHeight
+        clip: true
         focus: true
+
+        // Keyboard: whichever page is shown owns the focus, so Tab starts inside it.
+        onCurrentItemChanged: if (currentItem) currentItem.forceActiveFocus()
 
         initialItem: HomePage {
             id: home

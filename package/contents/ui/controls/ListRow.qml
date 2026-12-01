@@ -26,12 +26,29 @@ Item {
     Accessible.description: subtitle
     Accessible.onPressAction: row.clicked()
 
+    activeFocusOnTab: visible
+    Keys.onPressed: event => {
+        if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            row.clicked();
+            event.accepted = true;
+        }
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: Tokens.radiusRow
         color: Tokens.toggleOff
-        opacity: mouse.containsMouse ? 1 : 0
+        opacity: mouse.containsMouse || row.activeFocus ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Tokens.fast } }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        radius: Tokens.radiusRow
+        color: "transparent"
+        border.width: 2
+        border.color: Tokens.focusRing
+        visible: row.activeFocus
     }
 
     Rectangle {

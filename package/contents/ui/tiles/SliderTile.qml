@@ -72,5 +72,6 @@ GlassTile {
         accessibleName: tile.title
         value: tile.value
         onMoved: tile.moved(value)
+        onAccepted: if (tile.pageName) tile.openPage(tile.pageName)
     }
 }

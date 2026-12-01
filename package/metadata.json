@@ -8,7 +8,6 @@
         ],
         "Category": "System Information",
         "Description": "Control center for the Plasma panel in the style of macOS Tahoe",
-        "Description[id]": "Control center untuk panel Plasma bergaya macOS Tahoe",
         "Icon": "preferences-system",
         "Id": "com.github.kdecontrolpaneltahoe",
         "License": "GPL-3.0-or-later",

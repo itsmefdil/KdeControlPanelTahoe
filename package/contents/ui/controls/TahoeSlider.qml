@@ -14,6 +14,11 @@ T.Slider {
     property string accessibleName: ""
     property int trackHeight: Tokens.sliderTrack
 
+    // Return/Enter while focused (used to open the matching detail page).
+    signal accepted()
+    Keys.onReturnPressed: accepted()
+    Keys.onEnterPressed: accepted()
+
     from: 0
     to: 100
     stepSize: 1
@@ -43,6 +48,16 @@ T.Slider {
             anchors.fill: parent
             radius: height / 2
             color: Tokens.sliderTrackColor
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -3
+            radius: height / 2
+            color: "transparent"
+            border.width: 2
+            border.color: Tokens.focusRing
+            visible: control.visualFocus
         }
 
         Rectangle {

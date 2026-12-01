@@ -144,9 +144,12 @@ Rules:
 - Click the circle = toggle. Click the label / module = open the detail page.
 - Right-click / long-press on a tile = open the detail page as well.
 - Scrolling over a slider changes its value (5% steps).
-- Keyboard: Tab to move between controls, Space/Enter to activate, `Esc` = back.
+- Keyboard: Tab / Shift+Tab move between controls; Space toggles or presses; Enter opens the
+  detail page of a focused toggle or slider and activates rows/buttons; ←/→ change sliders;
+  `Esc` goes back (on the grid it closes the popup). Focus rings show only for keyboard focus.
 - Every control has `Accessible.name` and `Accessible.role`.
-- i18n: `i18n()` around every user-visible string; initial translations **en** and **id**.
+- Strings are wrapped in `i18n()` (Plasma convention). No translations are shipped — the UI is
+  English only by decision.
 
 ---
 
@@ -214,9 +217,12 @@ KdeControlPanelTahoe/
 │   ├── reload.sh                 # install + restart plasmashell
 │   ├── preview.sh                # plasmoidviewer / plasmawindowed (panel untouched)
 │   ├── lint.sh                   # qmllint every QML file
-│   ├── screenshot.sh             # screenshot the preview window (dev)
+│   ├── screenshot.sh             # render the popup to PNG (dev; --demo for README images)
 │   └── package.sh                # build a .plasmoid for the KDE Store
-├── docs/DESIGN.md
+├── dev/demo/                     # neutral demo backends + cover art, screenshots only
+├── docs/
+│   ├── DESIGN.md
+│   └── screenshots/              # README images (demo data)
 ├── README.md
 └── LICENSE
 ```
@@ -246,7 +252,7 @@ such mocks; they were removed as each real backend landed.)
 | M2 | Connectivity: Wi-Fi, Bluetooth, KDE Connect + pages                  | toggles and network/device lists          |
 | M3 | Focus + Now Playing                                                  | DND & media controls                      |
 | M4 | Stage Manager + Screen Mirroring + tile settings                     | every default tile is real                |
-| M5 | Polish: keyboard navigation, i18n id/en, packaging, README screenshots | ready for daily use / release           |
+| M5 | Polish: keyboard navigation, packaging, README screenshots (no translations) | ready for daily use / release   |
 
 ---
 
@@ -315,6 +321,20 @@ such mocks; they were removed as each real backend landed.)
   missing are treated as hidden. A gap can only remain where no remaining tile fits. The popup
   height follows the number of rows used, with a minimum of 4 rows so detail pages keep room.
 - `mock/` is gone: every tile is backed by the real system.
+
+### M5 — Polish (done)
+- **Keyboard**: rows, toggles, sliders, buttons and footer links are all focusable. The visible
+  page takes focus when the popup opens or a page is pushed/popped, so Tab always starts inside
+  it. Toggles in the grid use Space = toggle, Enter = detail page; sliders use Enter = detail page.
+- **Fixed popup canvas**: the `StackView` is exactly `popupWidth × popupHeight`, top-left, so a
+  larger preview window renders the same as the real popup.
+- **Screenshots**: `scripts/screenshot.sh` injects a hook into the installed copy that renders the
+  popup with `grabToImage` — exact popup size, no window manager involved, and it can never
+  capture another application. `--demo` swaps in `dev/demo/Backends.qml` (made-up data) so README
+  images contain no personal network, device or media names.
+- **Packaging**: `scripts/package.sh` zips `package/` into a `.plasmoid` (verified to install with
+  `kpackagetool6 -i`; contains no dev or demo files).
+- No translations by decision; the Indonesian metadata description was removed.
 
 ---
 
