@@ -25,9 +25,9 @@ GlassTile {
         anchors.verticalCenter: parent.verticalCenter
         iconName: "weather-clear-night-symbolic"
         title: i18n("Focus")
-        subtitle: tile.on ? i18n("Do Not Disturb") : i18n("Off")
+        subtitle: tile.focusBackend ? tile.focusBackend.subtitle : ""
         checked: tile.on
-        onToggled: tile.focusBackend.toggle()
+        onToggled: if (tile.focusBackend) tile.focusBackend.toggle()
         onDetailRequested: tile.openPage("focus")
     }
 }

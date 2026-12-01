@@ -18,4 +18,16 @@ spectacle -b -n -a -d 3000 -o "$PROJECT_DIR/build/shot-$PAGE.png" >/dev/null 2>&
 wait || true
 "$PROJECT_DIR/scripts/install.sh" >/dev/null 2>&1   # restore clean install
 grep -E "qml|rror|arning" "$LOG" | grep -v KPackageStructure || true
-echo "$PROJECT_DIR/build/shot-$PAGE.png"
+# spectacle grabs the *active* window. If something else had focus we would have
+# captured another app — never keep that: the preview window is small, so reject
+# anything larger than 1000px in either direction.
+SHOT="$PROJECT_DIR/build/shot-$PAGE.png"
+if [ -f "$SHOT" ]; then
+    read -r W H < <(magick identify -format "%w %h\n" "$SHOT" 2>/dev/null || echo "0 0")
+    if [ "$W" -gt 1000 ] || [ "$H" -gt 1000 ] || [ "$W" -eq 0 ]; then
+        rm -f "$SHOT"
+        echo "screenshot discarded: captured a different window (${W}x${H}); run again" >&2
+        exit 1
+    fi
+fi
+echo "$SHOT"

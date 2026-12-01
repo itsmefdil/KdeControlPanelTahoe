@@ -16,6 +16,8 @@ Item {
 
     implicitWidth: size
     implicitHeight: size
+    opacity: enabled ? 1 : 0.35
+    Behavior on opacity { NumberAnimation { duration: Tokens.fast } }
 
     Accessible.role: Accessible.Button
     Accessible.name: accessibleName

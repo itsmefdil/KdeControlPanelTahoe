@@ -4,8 +4,8 @@ Plasmoid panel untuk KDE Plasma 6 bergaya **Control Center macOS Tahoe**:
 Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Stage Manager,
 Screen Mirroring, Display, dan Sound — dengan animasi halus dan grid yang rapi.
 
-> Status: **M2** — Wi-Fi, Bluetooth, AirDrop (KDE Connect), Sound & Display sudah mengontrol
-> sistem sungguhan. Now Playing, Focus, Stage Manager, Screen Mirroring masih **mock**.
+> Status: **M3** — Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Sound & Display
+> sudah mengontrol sistem sungguhan. Stage Manager & Screen Mirroring masih **mock**.
 > Lihat [docs/DESIGN.md](docs/DESIGN.md) untuk rancangan dan milestone.
 
 ## Kebutuhan

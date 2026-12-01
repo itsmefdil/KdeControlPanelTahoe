@@ -8,8 +8,8 @@ import "../mock"
 // instead of breaking the whole plasmoid. A missing backend is `null`; tiles and
 // pages must check for that.
 //
-// Real: network, bluetooth, kdeconnect (M2), display, sound (M1).
-// Mocked: media, focus, desktop.
+// Real: media, focus (M3), network, bluetooth, kdeconnect (M2), display, sound (M1).
+// Mocked: desktop.
 QtObject {
     id: backends
 
@@ -19,8 +19,8 @@ QtObject {
     property QtObject display: null
     property QtObject sound: null
 
-    readonly property QtObject media: MockMedia {}
-    readonly property QtObject focus: MockFocus {}
+    property QtObject media: null
+    property QtObject focus: null
     readonly property QtObject desktop: MockDesktop {}
 
     function load(file) {
@@ -38,5 +38,7 @@ QtObject {
         kdeconnect = load("KdeConnectBackend.qml");
         display = load("DisplayBackend.qml");
         sound = load("SoundBackend.qml");
+        media = load("MediaBackend.qml");
+        focus = load("FocusBackend.qml");
     }
 }

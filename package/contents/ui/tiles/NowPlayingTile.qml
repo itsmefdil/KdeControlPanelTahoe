@@ -91,6 +91,7 @@ GlassTile {
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
                 iconName: "media-skip-backward-symbolic"
+                enabled: tile.hasPlayer && tile.media.canGoPrevious
                 accessibleName: i18n("Previous track")
                 onClicked: tile.media.previous()
             }
@@ -104,6 +105,7 @@ GlassTile {
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
                 iconName: "media-skip-forward-symbolic"
+                enabled: tile.hasPlayer && tile.media.canGoNext
                 accessibleName: i18n("Next track")
                 onClicked: tile.media.next()
             }

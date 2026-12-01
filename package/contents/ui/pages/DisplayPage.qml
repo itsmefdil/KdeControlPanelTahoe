@@ -46,19 +46,16 @@ PageFrame {
 
     Item { width: 1; height: Tokens.spacing }
 
-    ToggleRow {
+    ListRow {
         width: page.contentWidth
         iconName: "contrast-symbolic"
         title: i18n("Dark Mode")
         subtitle: page.backend.darkMode ? page.backend.darkScheme : page.backend.lightScheme
-        checked: page.backend.darkMode
-        onToggled: page.backend.toggleDarkMode()
-        onDetailRequested: page.backend.toggleDarkMode()
+        active: page.backend.darkMode
+        onClicked: page.backend.toggleDarkMode()
     }
 
-    Item { width: 1; height: Tokens.spacingSmall }
-
-    ToggleRow {
+    ListRow {
         width: page.contentWidth
         visible: page.backend.nightLightAvailable
         iconName: "redshift-status-on-symbolic"
@@ -66,8 +63,7 @@ PageFrame {
         subtitle: !page.backend.nightLightConfigured ? i18n("Not set up — open settings")
                 : page.backend.nightLight ? i18n("On")
                 : i18n("Off until turned back on")
-        checked: page.backend.nightLight
-        onToggled: page.backend.toggleNightLight()
-        onDetailRequested: page.backend.openNightLightSettings()
+        active: page.backend.nightLight
+        onClicked: page.backend.toggleNightLight()
     }
 }

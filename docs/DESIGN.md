@@ -269,6 +269,21 @@ tanpa perlu Wi-Fi/Bluetooth sungguhan, dan backend bisa diganti tanpa menyentuh 
   (`status`: 1 = paired, 2 = reachable). Kirim file lewat `FileDialog` (disimpan di backend agar
   tidak hilang saat popup tertutup) + `kdeconnect-cli --share`; tombol "ring" untuk mencari HP.
 
+### M3 — Focus & Now Playing (selesai)
+- **Focus** (`org.kde.notificationmanager.Settings`, `live: true`): Do Not Disturb yang sama dengan
+  applet notifikasi bawaan. Status "on" mencakup DND berwaktu, inhibisi dari aplikasi, dan
+  layar mirror/fullscreen (bila diaktifkan di pengaturan). Durasi cepat: 1 jam, sampai sore
+  (18:00, hanya sebelum jam 18), sampai besok pagi (08:00), sampai dimatikan (1 tahun ke depan,
+  konvensi applet bawaan). Mematikan memakai langkah yang sama dengan applet bawaan.
+- **Now Playing** (`org.kde.plasma.private.mpris.Mpris2Model`): baris 0 adalah pemilih otomatis
+  (*multiplexer*), disembunyikan dari daftar player. Posisi lagu tidak di-push oleh MPRIS, jadi
+  di-poll tiap detik hanya selama halaman terbuka dan lagu berjalan. Seek lewat
+  `player.position`. Tombol prev/next redup bila player tidak mendukungnya.
+- Semua toggle di halaman detail memakai `ListRow` (badge biru = on) supaya ukuran dan garis
+  kiri sama di semua halaman; `ToggleRow` hanya dipakai di grid utama.
+- `scripts/screenshot.sh` membuang hasil yang ukurannya bukan jendela preview (spectacle
+  mengambil jendela aktif; kalau fokus pindah ke aplikasi lain, hasilnya tidak disimpan).
+
 ---
 
 ## 10. Keputusan yang masih terbuka
