@@ -9,7 +9,7 @@
         "Category": "System Information",
         "Description": "Control center for the Plasma panel in the style of macOS Tahoe",
         "Icon": "preferences-system",
-        "Id": "com.github.kdecontrolpaneltahoe",
+        "Id": "io.github.itsmefdil.kdecontrolpaneltahoe",
         "License": "GPL-3.0-or-later",
         "Name": "Control Panel Tahoe",
         "Version": "1.0.0"

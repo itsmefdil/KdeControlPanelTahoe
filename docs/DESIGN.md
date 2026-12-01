@@ -6,7 +6,7 @@ the popup. Two goals drive every decision: **smooth** (consistent motion, no stu
 and **tidy** (one grid system, uniform spacing and radii).
 
 - Target: Plasma 6.6+, Qt 6, KF6
-- Plugin ID: `com.github.kdecontrolpaneltahoe` (provisional)
+- Plugin ID: `io.github.itsmefdil.kdecontrolpaneltahoe` (reverse-DNS of the author's GitHub Pages domain)
 - License: GPL-3.0-or-later (matches the Plasma ecosystem)
 - Written from scratch — no code copied from KDE Control Station
 
@@ -342,4 +342,3 @@ such mocks; they were removed as each real backend landed.)
 
 1. `cell` size 70px vs 64px — decide after seeing it in the real panel.
 2. Connectivity row clicks follow macOS (circle = toggle, label = detail page).
-3. Final plugin ID before publishing to the KDE Store.
