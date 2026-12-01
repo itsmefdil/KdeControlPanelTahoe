@@ -27,7 +27,8 @@ Item {
 
     onExpandedChanged: {
         if (expanded) {
-            backends.display.refresh();
+            if (backends.display) backends.display.refresh();
+            if (backends.network) backends.network.scan();
             home.reveal();
         } else if (stack.depth > 1) {
             // Reset to the grid while hidden so the next open starts at home.
@@ -39,18 +40,21 @@ Item {
     function openPage(name) {
         const b = backends;
         const pages = {
-            sound:   { component: soundPage,   props: { backend: b.sound } },
-            display: { component: displayPage, props: { backend: b.display } }
+            wifi:      { component: wifiPage,      props: { backend: b.network } },
+            bluetooth: { component: bluetoothPage, props: { backend: b.bluetooth } },
+            airdrop:   { component: airDropPage,   props: { backend: b.kdeconnect } },
+            sound:     { component: soundPage,     props: { backend: b.sound } },
+            display:   { component: displayPage,   props: { backend: b.display } }
         };
         if (pages[name]) {
+            if (!pages[name].props.backend) {
+                return;   // backend not installed on this system
+            }
             stack.push(pages[name].component, pages[name].props);
             return;
         }
         // Not yet implemented pages use the generic list page.
         const specs = {
-            wifi:       { title: i18n("Wi-Fi"),       backend: b.network,    switchProp: "enabled", listProp: "networks" },
-            bluetooth:  { title: i18n("Bluetooth"),   backend: b.bluetooth,  switchProp: "enabled", listProp: "devices" },
-            airdrop:    { title: i18n("AirDrop"),     backend: b.kdeconnect, switchProp: "enabled", listProp: "devices" },
             nowplaying: { title: i18n("Now Playing"), backend: b.media,      switchProp: "",        listProp: "players" },
             focus:      { title: i18n("Focus"),       backend: b.focus,      switchProp: "enabled", listProp: "modes" }
         };
@@ -62,6 +66,18 @@ Item {
     Component {
         id: detailPage
         DetailPage {}
+    }
+    Component {
+        id: wifiPage
+        WifiPage {}
+    }
+    Component {
+        id: bluetoothPage
+        BluetoothPage {}
+    }
+    Component {
+        id: airDropPage
+        AirDropPage {}
     }
     Component {
         id: soundPage

@@ -83,8 +83,9 @@ Item {
         revealIndex: 5
         title: i18n("Display")
         iconName: "brightness-high-symbolic"
-        pageName: "display"
-        value: grid.backends.display.brightness
+        pageName: grid.backends.display ? "display" : ""
+        enabled: !!grid.backends.display && grid.backends.display.available
+        value: grid.backends.display ? grid.backends.display.brightness : 0
         onMoved: v => grid.backends.display.setBrightness(v)
         onOpenPage: name => grid.openPage(name)
     }
@@ -96,12 +97,13 @@ Item {
         width: Tokens.span(4); height: Tokens.span(1)
         revealIndex: 6
         title: i18n("Sound")
-        iconName: b.muted || b.volume <= 0 ? "audio-volume-muted-symbolic"
+        iconName: !b || b.muted || b.volume <= 0 ? "audio-volume-muted-symbolic"
                 : b.volume < 34 ? "audio-volume-low-symbolic"
                 : b.volume < 67 ? "audio-volume-medium-symbolic"
                 : "audio-volume-high-symbolic"
-        pageName: "sound"
-        value: b.muted ? 0 : b.volume
+        pageName: b ? "sound" : ""
+        enabled: !!b && b.available
+        value: !b || b.muted ? 0 : b.volume
         onMoved: v => b.setVolume(v)
         onOpenPage: name => grid.openPage(name)
     }

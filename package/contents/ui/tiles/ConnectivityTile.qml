@@ -64,9 +64,13 @@ GlassTile {
             visible: tile.kdeconnect && tile.kdeconnect.available
             iconName: "kdeconnect-symbolic"
             title: i18n("AirDrop")
-            subtitle: !!tile.kdeconnect && tile.kdeconnect.enabled ? i18n("KDE Connect") : i18n("Off")
+            subtitle: !tile.kdeconnect ? ""
+                    : tile.kdeconnect.reachableCount > 0
+                      ? i18np("%1 device nearby", "%1 devices nearby", tile.kdeconnect.reachableCount)
+                      : i18n("No devices")
             checked: !!tile.kdeconnect && tile.kdeconnect.enabled
-            onToggled: tile.kdeconnect.toggle()
+            // KDE Connect has no global switch: the circle opens the device list.
+            onToggled: tile.kdeconnect.toggleable ? tile.kdeconnect.toggle() : tile.openPage("airdrop")
             onDetailRequested: tile.openPage("airdrop")
         }
     }

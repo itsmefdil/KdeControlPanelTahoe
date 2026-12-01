@@ -251,6 +251,24 @@ tanpa perlu Wi-Fi/Bluetooth sungguhan, dan backend bisa diganti tanpa menyentuh 
   pengaturan Night Light.
 - Semua halaman detail memakai `controls/PageFrame.qml` (header, scroll, tombol "… Settings").
 
+### M2 — Wi-Fi, Bluetooth, AirDrop (selesai)
+- **Backend opsional**: `Backends.qml` membuat backend sistem dengan `Qt.createComponent`.
+  Kalau modul QML-nya tidak ada (plasma-nm, bluedevil, kdeconnect), backend = `null`, tile/baris
+  terkait disembunyikan dan sisanya tetap jalan.
+- **Wi-Fi** (`org.kde.plasma.networkmanagement`): `AppletProxyModel` (urutan sama dengan applet
+  bawaan) difilter ke Wi-Fi saja. Jaringan tersimpan/terbuka/enterprise langsung diaktifkan lewat
+  NetworkManager; jaringan WPA/WEP baru memunculkan kolom password inline. Scan saat popup dibuka
+  dan tiap 10 detik selama halaman Wi-Fi terbuka. Nilai enum `SecurityType` tidak berurutan seperti
+  di header — selalu pakai `PlasmaNM.Enums.*`, jangan angka.
+- **Bluetooth** (`org.kde.bluezqt` + `SharedDevicesStateProxyModel`): state connecting/disconnecting
+  dibagi dengan applet bawaan. Urutan on/off sama dengan applet bawaan (rfkill lalu adapter).
+  Halaman menampilkan perangkat terpasang: yang terhubung dulu (dua Repeater, bukan proxy model —
+  `KSortFilterProxyModel` di atas singleton ini memicu binding loop).
+- **AirDrop** (`org.kde.kdeconnect`): KDE Connect tidak punya saklar global, jadi lingkaran di tile
+  membuka daftar perangkat. Tile "on" bila ada perangkat terpasang yang terjangkau
+  (`status`: 1 = paired, 2 = reachable). Kirim file lewat `FileDialog` (disimpan di backend agar
+  tidak hilang saat popup tertutup) + `kdeconnect-cli --share`; tombol "ring" untuk mencari HP.
+
 ---
 
 ## 10. Keputusan yang masih terbuka

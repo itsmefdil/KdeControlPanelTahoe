@@ -4,13 +4,18 @@ import org.kde.plasma.components as PC3
 import "../theme"
 
 // Row used in detail pages (network, device, output …).
+// Optional: a busy spinner while connecting, and trailing items (buttons) on the right.
 Item {
     id: row
 
     property string iconName
+    property string fallbackIcon: "question-symbolic"
     property string title
     property string subtitle
     property bool active: false
+    property bool busy: false
+    property bool emphasized: active
+    default property alias trailing: trailingRow.data
 
     signal clicked()
 
@@ -45,6 +50,7 @@ Item {
             width: Math.round(parent.width * 0.55)
             height: width
             source: row.iconName
+            fallback: row.fallbackIcon
             isMask: true
             color: row.active ? Tokens.iconOn : Tokens.textColor
         }
@@ -53,7 +59,7 @@ Item {
     Column {
         anchors.left: badge.right
         anchors.leftMargin: Tokens.spacing
-        anchors.right: parent.right
+        anchors.right: trailingRow.left
         anchors.rightMargin: Tokens.spacing
         anchors.verticalCenter: parent.verticalCenter
 
@@ -62,6 +68,7 @@ Item {
             text: row.title
             color: Tokens.textColor
             font.pixelSize: Tokens.titleSize
+            font.weight: row.emphasized ? Font.DemiBold : Font.Normal
             elide: Text.ElideRight
         }
         PC3.Label {
@@ -80,5 +87,22 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: row.clicked()
+    }
+
+    // Above the row MouseArea so trailing buttons get their own clicks.
+    Row {
+        id: trailingRow
+        anchors.right: parent.right
+        anchors.rightMargin: Tokens.spacingSmall
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Tokens.spacingSmall
+
+        PC3.BusyIndicator {
+            anchors.verticalCenter: parent.verticalCenter
+            width: Tokens.px(20)
+            height: width
+            visible: row.busy
+            running: visible
+        }
     }
 }

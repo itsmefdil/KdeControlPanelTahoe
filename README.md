@@ -4,7 +4,8 @@ Plasmoid panel untuk KDE Plasma 6 bergaya **Control Center macOS Tahoe**:
 Wi-Fi, Bluetooth, AirDrop (KDE Connect), Now Playing, Focus, Stage Manager,
 Screen Mirroring, Display, dan Sound — dengan animasi halus dan grid yang rapi.
 
-> Status: **M1** — Sound & Display sudah mengontrol sistem sungguhan. Tile lain masih **mock**.
+> Status: **M2** — Wi-Fi, Bluetooth, AirDrop (KDE Connect), Sound & Display sudah mengontrol
+> sistem sungguhan. Now Playing, Focus, Stage Manager, Screen Mirroring masih **mock**.
 > Lihat [docs/DESIGN.md](docs/DESIGN.md) untuk rancangan dan milestone.
 
 ## Kebutuhan
@@ -31,8 +32,9 @@ Setelah install pertama: klik kanan panel → *Add Widgets…* → cari **Contro
 - `package/contents/ui/controls/` — komponen dasar (GlassTile, ToggleCircle, TahoeSlider, …).
 - `package/contents/ui/tiles/` — tile di grid utama.
 - `package/contents/ui/pages/` — grid utama dan halaman detail.
-- `package/contents/ui/backends/` — backend asli (`SoundBackend`, `DisplayBackend`) dan
-  `Backends.qml` sebagai tempat semua backend dibuat; fitur yang belum jadi memakai `mock/`.
+- `package/contents/ui/backends/` — backend asli per fitur dan `Backends.qml` yang membuatnya.
+  Backend sistem dimuat opsional: kalau paketnya tidak ada (mis. KDE Connect), tile-nya
+  disembunyikan, plugin tetap jalan. Fitur yang belum jadi memakai `mock/`.
 
 ## Lisensi
 

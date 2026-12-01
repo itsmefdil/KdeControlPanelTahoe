@@ -1,18 +1,42 @@
 import QtQuick
 import "../mock"
-import "."
 
 // Single place where backends are created and shared by tiles and pages.
-// Each milestone swaps one mock for a real backend with the same interface
-// (see the comment at the top of each backend / Mock*.qml).
-// Real: sound, display (M1). Mocked: the rest.
+//
+// System backends are created at runtime with Qt.createComponent so that a missing
+// optional package (plasma-nm, bluedevil, kdeconnect …) only hides the matching tile
+// instead of breaking the whole plasmoid. A missing backend is `null`; tiles and
+// pages must check for that.
+//
+// Real: network, bluetooth, kdeconnect (M2), display, sound (M1).
+// Mocked: media, focus, desktop.
 QtObject {
-    readonly property QtObject network: MockNetwork {}
-    readonly property QtObject bluetooth: MockBluetooth {}
-    readonly property QtObject kdeconnect: MockKdeConnect {}
+    id: backends
+
+    property QtObject network: null
+    property QtObject bluetooth: null
+    property QtObject kdeconnect: null
+    property QtObject display: null
+    property QtObject sound: null
+
     readonly property QtObject media: MockMedia {}
     readonly property QtObject focus: MockFocus {}
-    readonly property QtObject display: DisplayBackend {}
-    readonly property QtObject sound: SoundBackend {}
     readonly property QtObject desktop: MockDesktop {}
+
+    function load(file) {
+        const component = Qt.createComponent(Qt.resolvedUrl(file));
+        if (component.status !== Component.Ready) {
+            console.warn("KdeControlPanelTahoe: backend unavailable:", file, component.errorString());
+            return null;
+        }
+        return component.createObject(backends);
+    }
+
+    Component.onCompleted: {
+        network = load("NetworkBackend.qml");
+        bluetooth = load("BluetoothBackend.qml");
+        kdeconnect = load("KdeConnectBackend.qml");
+        display = load("DisplayBackend.qml");
+        sound = load("SoundBackend.qml");
+    }
 }
