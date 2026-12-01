@@ -199,6 +199,7 @@ KdeControlPanelTahoe/
 │   ├── reload.sh                 # restart plasmashell dengan aman
 │   ├── preview.sh                # plasmoidviewer / plasmawindowed (tanpa ganggu panel)
 │   ├── lint.sh                   # qmllint semua file QML
+│   ├── screenshot.sh             # screenshot preview (dev)
 │   └── package.sh                # buat .plasmoid untuk KDE Store
 ├── po/                           # terjemahan
 ├── docs/DESIGN.md
@@ -233,7 +234,26 @@ tanpa perlu Wi-Fi/Bluetooth sungguhan, dan backend bisa diganti tanpa menyentuh 
 
 ---
 
-## 9. Keputusan yang masih terbuka
+## 9. Catatan implementasi
+
+### M1 — Sound & Display (selesai)
+- **Sound** memakai `org.kde.plasma.private.volume` (plasma-pa): `PreferredDevice.sink` untuk
+  volume utama, `SinkModel` untuk pilihan output, `SinkInputModel` (tanpa *VirtualStream*) untuk
+  volume per aplikasi. Volume dibatasi 0–100% (tanpa boost di atas 100%, seperti macOS).
+- **Display** memakai `ScreenBrightnessControl` (`isSilent: true` → tanpa OSD). Slider di grid
+  menggerakkan semua monitor ke persentase yang sama; halaman detail punya slider per monitor.
+  Kecerahan minimum 1 langkah hardware supaya layar tidak pernah gelap total.
+- **Dark Mode** mengganti *color scheme* (bukan Global Theme, karena Global Theme bisa ikut mengubah
+  layout panel). Pasangan dideteksi otomatis dari scheme aktif: `XDark ↔ XLight / X`
+  (mis. `WhiteSurDark ↔ WhiteSur`, `BreezeDark ↔ BreezeLight`), fallback ke Breeze.
+- **Night Light**: kalau sudah diaktifkan di System Settings, toggle = tunda/lanjutkan
+  (`NightLightInhibitor`, sama seperti applet bawaan). Kalau belum di-setup, toggle membuka
+  pengaturan Night Light.
+- Semua halaman detail memakai `controls/PageFrame.qml` (header, scroll, tombol "… Settings").
+
+---
+
+## 10. Keputusan yang masih terbuka
 
 1. Ukuran `cell` 70px vs 64px. Ditentukan setelah M0 dengan melihat langsung di panel.
 2. Klik baris di Connectivity: mengikuti macOS (klik lingkaran = toggle, klik teks = detail).

@@ -12,6 +12,7 @@ T.Slider {
     property string iconName
     property real wheelStep: 5
     property string accessibleName: ""
+    property int trackHeight: Tokens.sliderTrack
 
     from: 0
     to: 100
@@ -19,7 +20,7 @@ T.Slider {
     live: true
 
     implicitWidth: 200
-    implicitHeight: Tokens.sliderTrack
+    implicitHeight: trackHeight
     padding: 0
 
     Accessible.name: accessibleName
@@ -35,7 +36,7 @@ T.Slider {
         x: control.leftPadding
         y: control.topPadding + (control.availableHeight - height) / 2
         width: control.availableWidth
-        height: Tokens.sliderTrack
+        height: control.trackHeight
 
         Rectangle {
             id: track
@@ -69,7 +70,7 @@ T.Slider {
     handle: Rectangle {
         x: control.leftPadding + control.shownPosition * (control.availableWidth - width)
         y: control.topPadding + (control.availableHeight - height) / 2
-        width: Tokens.sliderTrack
+        width: control.trackHeight
         height: width
         radius: width / 2
         color: "#ffffff"
