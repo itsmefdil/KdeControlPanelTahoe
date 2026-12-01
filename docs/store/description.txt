@@ -1,0 +1,27 @@
+A Control Center for the KDE Plasma 6 panel, inspired by macOS Tahoe: glass-like tiles, round toggles, wide sliders and detail pages that open right inside the popup — with smooth motion and a tidy grid.
+
+TILES
+• Wi-Fi — toggle, network list, connect with an inline password field, disconnect
+• Bluetooth — toggle, paired devices, connect/disconnect, battery level, pair new device
+• AirDrop (KDE Connect) — nearby devices, send files, ring your phone
+• Now Playing — artwork, seek bar, play/pause/next/previous, player picker (MPRIS)
+• Focus — Plasma Do Not Disturb: for 1 hour, until this evening, until tomorrow morning or until turned off
+• Stage Manager — opens KWin Overview or Desktop Grid
+• Screen Mirroring — opens the display mode picker (Meta+P)
+• Display — brightness per monitor, Dark Mode, Night Light
+• Sound — volume, output device, per-application volume
+
+HIGHLIGHTS
+• Uses the same system services as the built-in Plasma applets, so state always stays in sync
+• Every tile can be hidden; the remaining tiles are packed into the grid automatically
+• Tiles hide themselves when their component is not installed (plasma-nm, bluedevil, KDE Connect)
+• Settings: scale, panel icon size, tile opacity, animations
+• Full keyboard navigation (Tab, Space, Enter, arrows, Esc)
+• Follows your Plasma color scheme, light and dark
+
+REQUIREMENTS
+KDE Plasma 6.0 or newer. Optional: plasma-nm (Wi-Fi), bluedevil (Bluetooth), KDE Connect (AirDrop).
+
+Source code, issues and changelog: https://github.com/itsmefdil/KdeControlPanelTahoe
+
+Not affiliated with Apple. macOS is a trademark of Apple Inc.
