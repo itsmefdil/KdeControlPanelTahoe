@@ -1,26 +1,26 @@
-# KdeControlPanelTahoe — Rancangan
+# KdeControlPanelTahoe — Design
 
-Plasmoid panel untuk KDE Plasma 6 yang meniru **Control Center macOS Tahoe (26)**:
-tile berbentuk modul kaca, toggle bulat, slider lebar, dan halaman detail yang
-terbuka di dalam popup. Fokus utama: **smooth** (animasi konsisten, tanpa stutter)
-dan **rapi** (satu sistem grid, spacing dan radius seragam).
+A KDE Plasma 6 panel plasmoid modelled on the **macOS Tahoe (26) Control Center**:
+glass-like modules, round toggles, wide sliders, and detail pages that open inside
+the popup. Two goals drive every decision: **smooth** (consistent motion, no stutter)
+and **tidy** (one grid system, uniform spacing and radii).
 
 - Target: Plasma 6.6+, Qt 6, KF6
-- Plugin ID: `com.github.kdecontrolpaneltahoe` (sementara)
-- Lisensi: GPL-3.0-or-later (sesuai ekosistem Plasma)
-- Ditulis dari nol — tidak menyalin kode KDE Control Station
+- Plugin ID: `com.github.kdecontrolpaneltahoe` (provisional)
+- License: GPL-3.0-or-later (matches the Plasma ecosystem)
+- Written from scratch — no code copied from KDE Control Station
 
 ---
 
-## 1. Layout tile (mengikuti default macOS Tahoe)
+## 1. Tile layout (follows the macOS Tahoe default)
 
-Grid 4 kolom. Setiap tile menempati 1×1, 2×1, 2×2, atau 4×1 sel.
+A 4-column grid. Every tile spans 1×1, 2×1, 2×2 or 4×1 cells.
 
 ```
 ┌─────────────────────┬─────────────────────┐
 │ (●) Wi-Fi           │  ┌──────┐           │
-│     NamaJaringan    │  │ art  │ Judul     │
-│ (●) Bluetooth       │  └──────┘ Artis     │
+│     NetworkName     │  │ art  │ Title     │
+│ (●) Bluetooth       │  └──────┘ Artist    │
 │     On              │                     │
 │ (●) AirDrop         │    ⏮    ⏯    ⏭      │
 │     KDE Connect     │   Now Playing  2×2  │
@@ -37,139 +37,152 @@ Grid 4 kolom. Setiap tile menempati 1×1, 2×1, 2×2, atau 4×1 sel.
 └───────────────────────────────────────────┘
 ```
 
-| Tile macOS        | Ukuran | Padanan di KDE                                  | Klik ikon             | Klik area / panah → halaman detail          |
-|-------------------|--------|-------------------------------------------------|-----------------------|---------------------------------------------|
-| Wi-Fi             | 2×2*   | NetworkManager (`org.kde.plasma.networkmanagement`) | toggle wireless   | daftar jaringan, connect, password          |
-| Bluetooth         | (grup) | BlueZ (`org.kde.bluezqt`)                       | toggle adapter        | daftar device, connect/disconnect           |
-| AirDrop           | (grup) | KDE Connect (`org.kde.kdeconnect`)              | toggle discoverable** | device terpair, kirim file                  |
-| Now Playing       | 2×2    | MPRIS (`org.kde.plasma.private.mpris`)          | play/pause/next/prev  | pilih player, seek                          |
-| Focus             | 2×1    | Do Not Disturb (`org.kde.notificationmanager`)  | toggle DND            | DND 1 jam / sampai besok / sampai dimatikan |
-| Stage Manager     | 1×1    | KWin Overview (invoke shortcut via D-Bus)       | buka Overview         | —                                           |
-| Screen Mirroring  | 1×1    | KScreen OSD (`org.kde.kscreen.osdService`)      | buka pemilih layar    | —                                           |
-| Display           | 4×1    | `org.kde.plasma.private.brightnesscontrolplugin` | geser brightness     | per-monitor, Night Light, Dark Mode         |
-| Sound             | 4×1    | `org.kde.plasma.private.volume`                 | geser volume / mute   | output device, volume per aplikasi          |
+| macOS tile        | Size   | KDE equivalent                                   | Click icon            | Click label / chevron → detail page        |
+|-------------------|--------|--------------------------------------------------|-----------------------|--------------------------------------------|
+| Wi-Fi             | 2×2*   | NetworkManager (`org.kde.plasma.networkmanagement`) | toggle wireless    | network list, connect, password            |
+| Bluetooth         | (group)| BlueZ (`org.kde.bluezqt`)                        | toggle adapter        | device list, connect/disconnect            |
+| AirDrop           | (group)| KDE Connect (`org.kde.kdeconnect`)               | open device list**    | paired devices, send files, ring           |
+| Now Playing       | 2×2    | MPRIS (`org.kde.plasma.private.mpris`)           | play/pause/next/prev  | player picker, seek                        |
+| Focus             | 2×1    | Do Not Disturb (`org.kde.notificationmanager`)   | toggle DND            | DND for 1 hour / until tomorrow / until off |
+| Stage Manager     | 1×1    | KWin Overview (invoke shortcut over D-Bus)       | open Overview         | —                                          |
+| Screen Mirroring  | 1×1    | KScreen OSD (`org.kde.kscreen.osdService`)       | open display picker   | —                                          |
+| Display           | 4×1    | `org.kde.plasma.private.brightnesscontrolplugin` | drag brightness       | per monitor, Night Light, Dark Mode        |
+| Sound             | 4×1    | `org.kde.plasma.private.volume`                  | drag volume           | output device, per-app volume              |
 
-\* Tile Connectivity adalah satu modul 2×2 yang berisi tiga baris (Wi-Fi, Bluetooth, AirDrop).
-\** Jika KDE Connect tidak terpasang, baris AirDrop disembunyikan dan modul tetap rapi (2 baris, rata tengah).
+\* The Connectivity tile is a single 2×2 module with three rows (Wi-Fi, Bluetooth, AirDrop).
+\** KDE Connect has no global on/off switch, so the circle opens the device list. If KDE Connect
+is not installed the AirDrop row is hidden and the module stays balanced (two rows, centred).
 
-Tile tambahan (bukan default Tahoe, bisa diaktifkan di config nanti): Battery, Keyboard Brightness,
-Screenshot, Dark Mode terpisah, Night Light terpisah.
+Extra tiles (not in the Tahoe default, may become optional later): Battery, Keyboard Brightness,
+Screenshot, standalone Dark Mode, standalone Night Light.
 
 ---
 
 ## 2. Design tokens
 
-Semua ukuran diturunkan dari satu set token di `ui/theme/Tokens.qml` (singleton). Tidak ada angka
-"ajaib" di komponen.
+Every size, color and duration comes from one token set in `ui/theme/Tokens.qml` (a singleton).
+Components contain no "magic" numbers.
 
-### Ukuran
-| Token              | Nilai | Keterangan                                       |
+### Size
+| Token              | Value | Notes                                            |
 |--------------------|-------|--------------------------------------------------|
-| `cell`             | 70    | sisi satu sel grid                               |
-| `gap`              | 10    | jarak antar tile (horizontal = vertikal)         |
-| `padding`          | 6     | padding popup (dialog Plasma menambah margin sendiri) |
+| `cell`             | 70    | side of one grid cell                            |
+| `gap`              | 10    | space between tiles (horizontal = vertical)      |
+| `padding`          | 6     | popup padding (the Plasma dialog adds its own margin) |
 | `popupWidth`       | 4·cell + 3·gap + 2·padding = **322** |                   |
 | `popupHeight`      | 5·cell + 4·gap + 2·padding = **402** |                   |
-| `radiusModule`     | 24    | tile 2×1, 2×2, 4×1                               |
-| `radiusSmall`      | cell/2 | tile 1×1 → lingkaran / kapsul                    |
-| `toggleSize`       | 32    | tombol bulat di dalam modul                      |
-| `sliderTrack`      | 26    | tinggi track slider (gaya Tahoe yang tebal)      |
+| `radiusModule`     | 24    | 2×1, 2×2 and 4×1 tiles                           |
+| `radiusSmall`      | cell/2 | 1×1 tiles → circle                              |
+| `toggleSize`       | 32    | round toggle inside a module                     |
+| `sliderTrack`      | 26    | slider track height (thick Tahoe style)          |
 
-Semua dikali `scale` dari konfigurasi (default 100%).
+Everything is multiplied by the `scale` setting (default 100%).
 
-### Warna (mengikuti Plasma color scheme, otomatis light/dark)
+### Color (follows the Plasma color scheme, light/dark automatically)
 | Token            | Dark                         | Light                         |
 |------------------|------------------------------|-------------------------------|
-| `tileBg`         | putih 10%                    | putih 55%                     |
-| `tileBgHover`    | putih 14%                    | putih 70%                     |
-| `tileBorder`     | putih 12% (1px, inner edge)  | hitam 6%                      |
-| `toggleOff`      | putih 16%                    | hitam 8%                      |
-| `toggleOn`       | `Kirigami.Theme.highlightColor` | sama                       |
-| `iconOn`         | putih                        | putih                         |
-| `textPrimary`    | `Kirigami.Theme.textColor`   | sama                          |
+| `tileBg`         | white 8%                     | white 60%                     |
+| `tileBgHover`    | white 12%                    | white 75%                     |
+| `tileBorder`     | white 10% (1px)              | black 6%                      |
+| `toggleOff`      | white 14%                    | black 7%                      |
+| toggle on        | `Kirigami.Theme.highlightColor` | same                       |
+| `iconOn`         | white                        | white                         |
+| `textColor`      | `Kirigami.Theme.textColor`   | same                          |
 | `textSecondary`  | textColor 60%                | textColor 55%                 |
 
-Efek kaca: latar belakang popup memakai blur KWin (`PlasmaCore.Dialog` background + tema Plasma).
-Tile sendiri semi-transparan di atas blur itu. Plasma tidak bisa mem-blur per tile, jadi efek
-"liquid glass" dibuat dengan transparansi + border tipis + highlight gradien di tepi atas.
+Tile backgrounds are additionally multiplied by the *Tile opacity* setting.
 
-### Tipografi
-| Token        | Ukuran | Weight   |
-|--------------|--------|----------|
-| `titleSize`  | 13     | DemiBold |
-| `subtitleSize` | 11   | Normal, warna `textSecondary` |
-| `headerSize` | 15     | Bold (judul halaman detail) |
+Glass effect: the popup background uses KWin blur (Plasma dialog background + Plasma theme).
+Tiles are translucent on top of it. Plasma cannot blur per tile, so the "liquid glass" look is
+built from translucency, a thin border and a gradient highlight along the top edge.
 
----
-
-## 3. Motion (kunci "smooth")
-
-| Token          | Durasi | Easing        | Dipakai untuk                                 |
-|----------------|--------|---------------|-----------------------------------------------|
-| `fast`         | 120ms  | OutCubic      | press feedback (scale 0.96), hover            |
-| `normal`       | 220ms  | OutCubic      | perubahan warna toggle, ikon, nilai slider    |
-| `page`         | 320ms  | OutQuint      | masuk/keluar halaman detail, resize popup     |
-
-Aturan:
-1. **Press**: tile mengecil ke 0.96 saat ditekan, kembali dengan `fast`.
-2. **Toggle**: warna lingkaran *cross-fade* dari `toggleOff` → `toggleOn` (`ColorAnimation`), bukan lompat.
-3. **Halaman detail**: `StackView` — halaman baru masuk dengan opacity 0→1 + scale 0.94→1;
-   halaman lama fade 1→0 + scale 1→1.04. Ukuran popup **tetap** (tidak di-resize saat pindah
-   halaman): me-resize window popup per frame di Wayland terlihat patah-patah, jadi daftar
-   panjang di halaman detail di-scroll di dalam ukuran yang sama.
-4. **Slider**: knob membesar sedikit saat di-drag; nilai yang berubah dari luar (mis. tombol volume
-   keyboard) dianimasikan `normal`, nilai dari drag langsung mengikuti jari tanpa delay.
-5. **Buka popup**: tile muncul dengan fade + naik 6px, stagger 15ms per tile (bisa dimatikan).
-6. Menghormati setting global animasi: jika `Kirigami.Units.longDuration == 0`, semua durasi = 0.
+### Typography
+| Token          | Size | Weight   |
+|----------------|------|----------|
+| `titleSize`    | 13   | DemiBold |
+| `subtitleSize` | 11   | Normal, color `textSecondary` |
+| `headerSize`   | 15   | Bold (detail page title) |
 
 ---
 
-## 4. Aturan performa
+## 3. Motion (the key to "smooth")
 
-- **Tidak** memakai `Qt5Compat.GraphicalEffects` (DropShadow, FastBlur) maupun `layer.enabled` per tile.
-- Bayangan/rounded memakai `Kirigami.ShadowedRectangle` (di-render shader, murah).
-- Layout utama dimuat **sinkron** — tidak ada flash kosong saat popup dibuka.
-- Halaman detail dimuat **lazy** (dibuat saat pertama di-push, lalu di-cache).
-- Backend dibuat **sekali** di `main.qml` dan dibagi ke tile + halaman (tidak dobel model).
-- Tidak ada polling `executable` DataSource; semua status lewat model/D-Bus yang reaktif.
+| Token          | Duration | Easing     | Used for                                         |
+|----------------|----------|------------|--------------------------------------------------|
+| `fast`         | 120ms    | OutCubic   | press feedback (scale 0.96), hover               |
+| `normal`       | 220ms    | OutCubic   | toggle color, icon, slider value changes         |
+| `page`         | 320ms    | OutQuint   | detail page in/out, tile reveal                  |
+
+Rules:
+1. **Press**: a tile shrinks to 0.96 while pressed and springs back with `fast`.
+2. **Toggle**: the circle *cross-fades* from `toggleOff` → accent (`ColorAnimation`), never jumps.
+3. **Detail pages**: `StackView` — the new page fades 0→1 and scales 0.94→1; the old page fades
+   1→0 and scales 1→1.04. The popup size is **fixed** (no resize when navigating): resizing the
+   popup window every frame looks choppy on Wayland, so long lists scroll inside the same size.
+4. **Slider**: the knob grows slightly while dragged; values changed from outside (e.g. keyboard
+   volume keys) animate with `normal`, while dragging follows the pointer 1:1 with no delay.
+5. **Opening the popup**: tiles fade in and rise 6px, staggered by 15ms per tile (can be disabled).
+6. The global animation setting is respected: if `Kirigami.Units.longDuration == 0`, every duration is 0.
 
 ---
 
-## 5. Interaksi & aksesibilitas
+## 4. Performance rules
 
-- Klik lingkaran = toggle. Klik teks / area modul = buka halaman detail.
-- Klik kanan / tekan lama pada tile = buka halaman detail juga.
-- Scroll di atas slider = ubah nilai (step 5%).
-- Keyboard: Tab / panah untuk berpindah tile, Space/Enter untuk toggle, `Esc` = kembali / tutup.
-- Semua tile punya `Accessible.name` dan `Accessible.role`.
-- i18n: `i18n()` di semua string; terjemahan awal **en** dan **id**.
+- **No** `Qt5Compat.GraphicalEffects` (DropShadow, FastBlur) and no per-tile `layer.enabled`.
+- Shadows and rounded corners use `Kirigami.ShadowedRectangle` / `ShadowedImage` (shader based, cheap).
+- The home grid loads **synchronously** — no empty flash when the popup opens.
+- Detail pages are created **on demand** when pushed and destroyed when popped.
+- Backends are created **once** and shared by tiles and pages (no duplicated models).
+- State comes from reactive models / D-Bus. Shell commands (`Exec.qml`) are only used for one-shot
+  actions and reads (e.g. applying a color scheme), never for periodic polling.
 
 ---
 
-## 6. Struktur project
+## 5. Interaction & accessibility
+
+- Click the circle = toggle. Click the label / module = open the detail page.
+- Right-click / long-press on a tile = open the detail page as well.
+- Scrolling over a slider changes its value (5% steps).
+- Keyboard: Tab to move between controls, Space/Enter to activate, `Esc` = back.
+- Every control has `Accessible.name` and `Accessible.role`.
+- i18n: `i18n()` around every user-visible string; initial translations **en** and **id**.
+
+---
+
+## 6. Project structure
 
 ```
 KdeControlPanelTahoe/
-├── package/                      # isi plasmoid (yang di-install)
+├── package/                      # plasmoid contents (what gets installed)
 │   ├── metadata.json
 │   └── contents/
 │       ├── config/
-│       │   ├── main.xml          # skema config (scale, transparansi, tile on/off, animasi)
+│       │   ├── main.xml          # config schema (scale, tile opacity, animations)
 │       │   └── config.qml
+│       ├── icons/
+│       │   └── control-center-symbolic.svg   # panel icon
 │       └── ui/
-│           ├── main.qml          # PlasmoidItem + instansiasi backend
-│           ├── CompactRepresentation.qml   # ikon di panel
-│           ├── FullRepresentation.qml      # StackView + animasi resize
+│           ├── main.qml          # PlasmoidItem, config → tokens
+│           ├── CompactRepresentation.qml   # panel icon
+│           ├── FullRepresentation.qml      # StackView + page transitions
+│           ├── config/ConfigAppearance.qml # settings page
 │           ├── theme/
 │           │   ├── qmldir
-│           │   └── Tokens.qml    # singleton: ukuran, warna, durasi
-│           ├── controls/         # komponen dasar yang bisa dipakai ulang
-│           │   ├── GlassTile.qml       # kotak kaca + press/hover
-│           │   ├── ToggleCircle.qml    # tombol bulat on/off
-│           │   ├── ToggleRow.qml       # lingkaran + judul + subjudul
-│           │   ├── TahoeSlider.qml     # slider tebal gaya Tahoe
-│           │   └── PageHeader.qml      # judul + tombol kembali
-│           ├── backends/         # wrapper non-visual, satu per fitur
+│           │   └── Tokens.qml    # singleton: sizes, colors, durations
+│           ├── controls/         # reusable building blocks
+│           │   ├── GlassTile.qml       # glass card + press/hover + reveal
+│           │   ├── ToggleCircle.qml    # round on/off button
+│           │   ├── ToggleRow.qml       # circle + title + subtitle (home grid)
+│           │   ├── TahoeSlider.qml     # thick Tahoe-style slider
+│           │   ├── IconButton.qml      # flat round icon button
+│           │   ├── ListRow.qml         # detail page row (badge, text, spinner, buttons)
+│           │   ├── PageFrame.qml       # detail page chrome (header, scroll, footer)
+│           │   ├── PageHeader.qml      # back button + title (+ switch)
+│           │   ├── SectionLabel.qml
+│           │   └── FooterButton.qml
+│           ├── backends/         # non-visual wrappers, one per feature
+│           │   ├── Backends.qml        # creates and shares all backends
+│           │   ├── Exec.qml            # one-shot shell command helper
 │           │   ├── NetworkBackend.qml
 │           │   ├── BluetoothBackend.qml
 │           │   ├── KdeConnectBackend.qml
@@ -184,8 +197,7 @@ KdeControlPanelTahoe/
 │           │   ├── IconTile.qml        # 1×1: Stage Manager, Screen Mirroring
 │           │   └── SliderTile.qml      # 4×1: Display, Sound
 │           ├── pages/
-│           │   ├── HomePage.qml        # grid tile
-│           │   ├── DetailPage.qml      # halaman generik (M0), diganti per fitur mulai M1
+│           │   ├── HomePage.qml        # the tile grid
 │           │   ├── WifiPage.qml
 │           │   ├── BluetoothPage.qml
 │           │   ├── AirDropPage.qml
@@ -193,102 +205,103 @@ KdeControlPanelTahoe/
 │           │   ├── FocusPage.qml
 │           │   ├── DisplayPage.qml
 │           │   └── SoundPage.qml
-│           └── mock/             # data palsu untuk desain di plasmoidviewer
+│           └── mock/             # stand-ins for features not implemented yet
 ├── scripts/
 │   ├── install.sh                # kpackagetool6 --install / --upgrade
-│   ├── reload.sh                 # restart plasmashell dengan aman
-│   ├── preview.sh                # plasmoidviewer / plasmawindowed (tanpa ganggu panel)
-│   ├── lint.sh                   # qmllint semua file QML
-│   ├── screenshot.sh             # screenshot preview (dev)
-│   └── package.sh                # buat .plasmoid untuk KDE Store
-├── po/                           # terjemahan
+│   ├── reload.sh                 # install + restart plasmashell
+│   ├── preview.sh                # plasmoidviewer / plasmawindowed (panel untouched)
+│   ├── lint.sh                   # qmllint every QML file
+│   ├── screenshot.sh             # screenshot the preview window (dev)
+│   └── package.sh                # build a .plasmoid for the KDE Store
 ├── docs/DESIGN.md
 ├── README.md
 └── LICENSE
 ```
 
-Pemisahan **backend ↔ tile**: tile hanya membaca properti dan memanggil fungsi backend
-(`backend.enabled`, `backend.toggle()`), jadi tampilan bisa dikembangkan dengan `mock/`
-tanpa perlu Wi-Fi/Bluetooth sungguhan, dan backend bisa diganti tanpa menyentuh UI.
+**Backend ↔ tile separation**: tiles only read properties and call functions on a backend
+(`backend.enabled`, `backend.toggle()`). The UI can therefore be developed against `mock/`
+objects without real Wi-Fi/Bluetooth, and a backend can be replaced without touching the UI.
 
 ---
 
-## 7. Konfigurasi (halaman setting)
+## 7. Configuration (settings page)
 
-- **Appearance**: scale (80–130%), transparansi tile, animasi on/off, stagger saat buka.
-- **Tiles**: tampil/sembunyikan tiap tile (default = semua tile Tahoe).
-- **Panel icon**: ikon default (dua slider ala macOS) atau ikon kustom.
-
----
-
-## 8. Milestone
-
-| # | Isi                                                                 | Hasil yang bisa dicoba                    |
-|---|---------------------------------------------------------------------|-------------------------------------------|
-| M0 | Scaffold, script, Tokens, GlassTile/ToggleCircle/TahoeSlider, HomePage dengan **mock data** | layout & animasi bisa dinilai di `plasmoidviewer` |
-| M1 | Sound + Display (slider nyata) + halaman detailnya                  | volume & brightness berfungsi             |
-| M2 | Connectivity: Wi-Fi, Bluetooth, KDE Connect + halaman              | toggle & daftar jaringan/device           |
-| M3 | Focus + Now Playing                                                 | DND & kontrol media                       |
-| M4 | Stage Manager + Screen Mirroring + halaman konfigurasi             | semua tile default lengkap                |
-| M5 | Polish: keyboard nav, i18n id/en, `package.sh`, README, screenshot | siap dipakai harian / rilis               |
+- **Appearance** (done): scale (80–130%), tile opacity, animations on/off, staggered reveal.
+- **Tiles** (planned): show/hide each tile (default = every Tahoe tile).
+- **Panel icon** (planned): default icon (macOS-style toggles) or a custom icon.
 
 ---
 
-## 9. Catatan implementasi
+## 8. Milestones
 
-### M1 — Sound & Display (selesai)
-- **Sound** memakai `org.kde.plasma.private.volume` (plasma-pa): `PreferredDevice.sink` untuk
-  volume utama, `SinkModel` untuk pilihan output, `SinkInputModel` (tanpa *VirtualStream*) untuk
-  volume per aplikasi. Volume dibatasi 0–100% (tanpa boost di atas 100%, seperti macOS).
-- **Display** memakai `ScreenBrightnessControl` (`isSilent: true` → tanpa OSD). Slider di grid
-  menggerakkan semua monitor ke persentase yang sama; halaman detail punya slider per monitor.
-  Kecerahan minimum 1 langkah hardware supaya layar tidak pernah gelap total.
-- **Dark Mode** mengganti *color scheme* (bukan Global Theme, karena Global Theme bisa ikut mengubah
-  layout panel). Pasangan dideteksi otomatis dari scheme aktif: `XDark ↔ XLight / X`
-  (mis. `WhiteSurDark ↔ WhiteSur`, `BreezeDark ↔ BreezeLight`), fallback ke Breeze.
-- **Night Light**: kalau sudah diaktifkan di System Settings, toggle = tunda/lanjutkan
-  (`NightLightInhibitor`, sama seperti applet bawaan). Kalau belum di-setup, toggle membuka
-  pengaturan Night Light.
-- Semua halaman detail memakai `controls/PageFrame.qml` (header, scroll, tombol "… Settings").
-
-### M2 — Wi-Fi, Bluetooth, AirDrop (selesai)
-- **Backend opsional**: `Backends.qml` membuat backend sistem dengan `Qt.createComponent`.
-  Kalau modul QML-nya tidak ada (plasma-nm, bluedevil, kdeconnect), backend = `null`, tile/baris
-  terkait disembunyikan dan sisanya tetap jalan.
-- **Wi-Fi** (`org.kde.plasma.networkmanagement`): `AppletProxyModel` (urutan sama dengan applet
-  bawaan) difilter ke Wi-Fi saja. Jaringan tersimpan/terbuka/enterprise langsung diaktifkan lewat
-  NetworkManager; jaringan WPA/WEP baru memunculkan kolom password inline. Scan saat popup dibuka
-  dan tiap 10 detik selama halaman Wi-Fi terbuka. Nilai enum `SecurityType` tidak berurutan seperti
-  di header — selalu pakai `PlasmaNM.Enums.*`, jangan angka.
-- **Bluetooth** (`org.kde.bluezqt` + `SharedDevicesStateProxyModel`): state connecting/disconnecting
-  dibagi dengan applet bawaan. Urutan on/off sama dengan applet bawaan (rfkill lalu adapter).
-  Halaman menampilkan perangkat terpasang: yang terhubung dulu (dua Repeater, bukan proxy model —
-  `KSortFilterProxyModel` di atas singleton ini memicu binding loop).
-- **AirDrop** (`org.kde.kdeconnect`): KDE Connect tidak punya saklar global, jadi lingkaran di tile
-  membuka daftar perangkat. Tile "on" bila ada perangkat terpasang yang terjangkau
-  (`status`: 1 = paired, 2 = reachable). Kirim file lewat `FileDialog` (disimpan di backend agar
-  tidak hilang saat popup tertutup) + `kdeconnect-cli --share`; tombol "ring" untuk mencari HP.
-
-### M3 — Focus & Now Playing (selesai)
-- **Focus** (`org.kde.notificationmanager.Settings`, `live: true`): Do Not Disturb yang sama dengan
-  applet notifikasi bawaan. Status "on" mencakup DND berwaktu, inhibisi dari aplikasi, dan
-  layar mirror/fullscreen (bila diaktifkan di pengaturan). Durasi cepat: 1 jam, sampai sore
-  (18:00, hanya sebelum jam 18), sampai besok pagi (08:00), sampai dimatikan (1 tahun ke depan,
-  konvensi applet bawaan). Mematikan memakai langkah yang sama dengan applet bawaan.
-- **Now Playing** (`org.kde.plasma.private.mpris.Mpris2Model`): baris 0 adalah pemilih otomatis
-  (*multiplexer*), disembunyikan dari daftar player. Posisi lagu tidak di-push oleh MPRIS, jadi
-  di-poll tiap detik hanya selama halaman terbuka dan lagu berjalan. Seek lewat
-  `player.position`. Tombol prev/next redup bila player tidak mendukungnya.
-- Semua toggle di halaman detail memakai `ListRow` (badge biru = on) supaya ukuran dan garis
-  kiri sama di semua halaman; `ToggleRow` hanya dipakai di grid utama.
-- `scripts/screenshot.sh` membuang hasil yang ukurannya bukan jendela preview (spectacle
-  mengambil jendela aktif; kalau fokus pindah ke aplikasi lain, hasilnya tidak disimpan).
+| #  | Scope                                                                | What you can try                          |
+|----|----------------------------------------------------------------------|-------------------------------------------|
+| M0 | Scaffold, scripts, tokens, GlassTile/ToggleCircle/TahoeSlider, HomePage on **mock data** | layout & motion in a preview window |
+| M1 | Sound + Display (real sliders) + their detail pages                  | volume & brightness work                  |
+| M2 | Connectivity: Wi-Fi, Bluetooth, KDE Connect + pages                  | toggles and network/device lists          |
+| M3 | Focus + Now Playing                                                  | DND & media controls                      |
+| M4 | Stage Manager + Screen Mirroring + tile settings                     | every default tile is real                |
+| M5 | Polish: keyboard navigation, i18n id/en, packaging, README screenshots | ready for daily use / release           |
 
 ---
 
-## 10. Keputusan yang masih terbuka
+## 9. Implementation notes
 
-1. Ukuran `cell` 70px vs 64px. Ditentukan setelah M0 dengan melihat langsung di panel.
-2. Klik baris di Connectivity: mengikuti macOS (klik lingkaran = toggle, klik teks = detail).
-3. Stage Manager → KWin Overview. Alternatifnya Desktop Grid. Bisa dipilih di config.
-4. Plugin ID final sebelum rilis ke KDE Store.
+### M1 — Sound & Display (done)
+- **Sound** uses `org.kde.plasma.private.volume` (plasma-pa): `PreferredDevice.sink` for the main
+  volume, `SinkModel` for the output picker, `SinkInputModel` (without *VirtualStream*) for per-app
+  volume. Volume is limited to 0–100% (no boost above 100%, like macOS).
+- **Display** uses `ScreenBrightnessControl` (`isSilent: true` → no OSD). The grid slider moves
+  every monitor to the same percentage; the detail page has one slider per monitor. Brightness
+  never goes below one hardware step, so the screen can never go fully black.
+- **Dark Mode** switches the *color scheme* (not the Global Theme, which can also change the panel
+  layout). The light/dark pair is detected from the active scheme: `XDark ↔ XLight / X`
+  (e.g. `WhiteSurDark ↔ WhiteSur`, `BreezeDark ↔ BreezeLight`), falling back to Breeze.
+- **Night Light**: when enabled in System Settings, the toggle suspends/resumes it
+  (`NightLightInhibitor`, same as the built-in applet). When it is not set up, the toggle opens
+  the Night Light settings.
+- Every detail page uses `controls/PageFrame.qml` (header, scrolling body, "… Settings" footer).
+
+### M2 — Wi-Fi, Bluetooth, AirDrop (done)
+- **Optional backends**: `Backends.qml` creates the system backends with `Qt.createComponent`.
+  If a QML module is missing (plasma-nm, bluedevil, kdeconnect), that backend is `null`, the
+  related tile/row is hidden and everything else keeps working.
+- **Wi-Fi** (`org.kde.plasma.networkmanagement`): `AppletProxyModel` (same ordering as the
+  built-in applet) filtered to Wi-Fi only. Saved, open and enterprise networks are activated
+  directly through NetworkManager; new WPA/WEP networks show an inline password field. Scans run
+  when the popup opens and every 10 seconds while the Wi-Fi page is open. The `SecurityType` enum
+  values are not numbered in header order — always use `PlasmaNM.Enums.*`, never raw numbers.
+- **Bluetooth** (`org.kde.bluezqt` + `SharedDevicesStateProxyModel`): connecting/disconnecting
+  state is shared with the built-in applet. On/off follows the built-in applet's sequence
+  (rfkill, then adapters). The page lists paired devices with connected ones first, using two
+  Repeaters rather than a proxy model — a `KSortFilterProxyModel` on top of this singleton causes
+  a binding loop.
+- **AirDrop** (`org.kde.kdeconnect`): KDE Connect has no global switch, so the tile's circle opens
+  the device list. The tile shows "on" when a paired device is reachable
+  (`status`: 1 = paired, 2 = reachable). Files are sent through a `FileDialog` (kept in the backend
+  so it survives the popup closing) and `kdeconnect-cli --share`; a "ring" button finds a phone.
+
+### M3 — Focus & Now Playing (done)
+- **Focus** (`org.kde.notificationmanager.Settings`, `live: true`): the same Do Not Disturb state
+  as the built-in notifications applet. "On" covers timed DND, inhibition requested by apps, and
+  mirrored-screen/fullscreen inhibition (when enabled in settings). Quick durations: 1 hour, until
+  this evening (18:00, only offered before 18:00), until tomorrow morning (08:00), until turned off
+  (one year ahead, the built-in applet's convention). Turning it off uses the same steps as the
+  built-in applet.
+- **Now Playing** (`org.kde.plasma.private.mpris.Mpris2Model`): row 0 is the automatic player
+  picker (*multiplexer*) and is hidden from the player list. MPRIS does not push the playback
+  position, so it is polled every second only while the page is open and a track is playing.
+  Seeking sets `player.position`. Previous/next are dimmed when the player does not support them.
+- Every toggle on a detail page uses `ListRow` (accent badge = on) so sizes and the left edge
+  match across pages; `ToggleRow` is only used on the home grid.
+- `scripts/screenshot.sh` discards captures that are not the preview window (spectacle grabs the
+  active window; if focus moved to another app, nothing is saved).
+
+---
+
+## 10. Open decisions
+
+1. `cell` size 70px vs 64px — decide after seeing it in the real panel.
+2. Connectivity row clicks follow macOS (circle = toggle, label = detail page).
+3. Stage Manager → KWin Overview; Desktop Grid is an alternative that could be a setting.
+4. Final plugin ID before publishing to the KDE Store.
