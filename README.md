@@ -27,6 +27,15 @@ A tile whose system component is not installed is hidden automatically.
 
 ## Install
 
+Download the `.plasmoid` from the [latest release](https://github.com/itsmefdil/KdeControlPanelTahoe/releases/latest)
+and install it:
+
+```bash
+kpackagetool6 -t Plasma/Applet -i KdeControlPanelTahoe-*.plasmoid
+```
+
+Or build it yourself:
+
 ```bash
 scripts/package.sh                                   # → build/KdeControlPanelTahoe-<version>.plasmoid
 kpackagetool6 -t Plasma/Applet -i build/KdeControlPanelTahoe-*.plasmoid
@@ -65,6 +74,10 @@ scripts/screenshot.sh [page]     # render the popup into build/ (home, wifi, blu
                                  #   nowplaying, focus, display, sound); --demo for README images
 scripts/package.sh               # build build/KdeControlPanelTahoe-<version>.plasmoid
 ```
+
+Releasing: bump `Version` in `package/metadata.json`, commit, then push a tag `v<version>`.
+GitHub Actions builds the `.plasmoid` and attaches it to a GitHub Release. The KDE Store has no
+upload API, so upload that file to store.kde.org by hand.
 
 Layout:
 
