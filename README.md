@@ -40,7 +40,8 @@ bluedevil (Bluetooth), KDE Connect (AirDrop).
 
 ## Settings
 
-- **Appearance** — scale (80–130%), tile opacity, animations, staggered reveal when opening.
+- **Appearance** — scale (80–130%), panel icon size, tile opacity, animations, staggered reveal
+  when opening.
 - **Tiles** — show/hide each tile and the AirDrop row; Stage Manager opens Overview or Desktop Grid.
 
 ## Keyboard

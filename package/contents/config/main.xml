@@ -24,6 +24,12 @@
       <label>Animate tiles when the popup opens</label>
       <default>true</default>
     </entry>
+    <entry name="panelIconSize" type="Int">
+      <label>Panel icon size, in percent of the space the panel gives the widget</label>
+      <default>65</default>
+      <min>40</min>
+      <max>100</max>
+    </entry>
   </group>
   <group name="Tiles">
     <entry name="showConnectivity" type="Bool">

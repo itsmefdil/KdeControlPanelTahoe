@@ -236,10 +236,10 @@ such mocks; they were removed as each real backend landed.)
 
 ## 7. Configuration (settings page)
 
-- **Appearance** (done): scale (80–130%), tile opacity, animations on/off, staggered reveal.
+- **Appearance** (done): scale (80–130%), panel icon size (40–100%, default 65% so it matches
+  system tray icons), tile opacity, animations on/off, staggered reveal.
 - **Tiles** (done): show/hide each tile and the AirDrop row; choose what Stage Manager opens
   (Overview or Desktop Grid).
-- **Panel icon** (planned): default icon (macOS-style toggles) or a custom icon.
 
 ---
 

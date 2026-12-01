@@ -30,6 +30,7 @@ PlasmoidItem {
 
     compactRepresentation: CompactRepresentation {
         plasmoidItem: root
+        iconScale: Plasmoid.configuration.panelIconSize / 100
     }
 
     fullRepresentation: FullRepresentation {

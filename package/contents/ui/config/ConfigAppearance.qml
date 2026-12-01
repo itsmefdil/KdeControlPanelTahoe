@@ -9,6 +9,7 @@ KCM.SimpleKCM {
     property alias cfg_tileOpacity: opacitySlider.value
     property alias cfg_animations: animationsCheck.checked
     property alias cfg_revealAnimation: revealCheck.checked
+    property alias cfg_panelIconSize: iconSizeSlider.value
 
     Kirigami.FormLayout {
         QQC2.SpinBox {
@@ -19,6 +20,20 @@ KCM.SimpleKCM {
             stepSize: 5
             textFromValue: (value, locale) => value + "%"
             valueFromText: (text, locale) => parseInt(text)
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Panel icon size:")
+            QQC2.Slider {
+                id: iconSizeSlider
+                from: 40
+                to: 100
+                stepSize: 5
+                snapMode: QQC2.Slider.SnapAlways
+            }
+            QQC2.Label {
+                text: Math.round(iconSizeSlider.value) + "%"
+            }
         }
 
         RowLayout {
