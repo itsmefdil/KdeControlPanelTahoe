@@ -55,7 +55,7 @@ Item {
             anchors.centerIn: parent
             width: Math.round(control.size * 0.5)
             height: width
-            source: control.iconName
+            source: Icons.src(control.iconName)
             isMask: true
             color: control.checked ? Tokens.iconOn : Tokens.textColor
         }

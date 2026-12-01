@@ -16,7 +16,7 @@ PageFrame {
     // Badge turns accent when on; click toggles (same row style as every other page).
     ListRow {
         width: page.contentWidth
-        iconName: "weather-clear-night-symbolic"
+        iconName: "moon"
         title: i18n("Do Not Disturb")
         subtitle: page.backend.subtitle
         active: page.backend.enabled
@@ -30,7 +30,7 @@ PageFrame {
 
     ListRow {
         width: page.contentWidth
-        iconName: "chronometer-symbolic"
+        iconName: "timer"
         title: i18n("For 1 hour")
         emphasized: false
         onClicked: page.backend.enableFor(60)
@@ -38,21 +38,21 @@ PageFrame {
     ListRow {
         width: page.contentWidth
         visible: page.backend.canEnableUntilEvening
-        iconName: "chronometer-symbolic"
+        iconName: "timer"
         title: i18n("Until this evening")
         emphasized: false
         onClicked: page.backend.enableUntilEvening()
     }
     ListRow {
         width: page.contentWidth
-        iconName: "view-calendar-symbolic"
+        iconName: "calendar"
         title: i18n("Until tomorrow morning")
         emphasized: false
         onClicked: page.backend.enableUntilTomorrow()
     }
     ListRow {
         width: page.contentWidth
-        iconName: "weather-clear-night-symbolic"
+        iconName: "moon"
         title: i18n("Until I turn it off")
         emphasized: false
         onClicked: page.backend.enableIndefinitely()

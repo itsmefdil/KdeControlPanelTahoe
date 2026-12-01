@@ -19,7 +19,7 @@ GlassTile {
         anchors.centerIn: parent
         width: Tokens.px(24)
         height: width
-        source: tile.iconName
+        source: Icons.src(tile.iconName)
         isMask: true
         color: tile.active ? Tokens.iconOn : Tokens.textColor
     }

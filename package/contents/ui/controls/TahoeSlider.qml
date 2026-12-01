@@ -74,7 +74,7 @@ T.Slider {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.round(parent.height * 0.58)
             height: width
-            source: control.iconName
+            source: Icons.src(control.iconName)
             isMask: true
             // Icon sits on top of the fill once the fill covers it.
             color: fill.width >= icon.x + icon.width ? Tokens.sliderIconOnFill : Tokens.textColor

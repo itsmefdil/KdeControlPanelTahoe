@@ -23,7 +23,7 @@ GlassTile {
         anchors.leftMargin: Tokens.tileInset
         anchors.rightMargin: Tokens.tileInset
         anchors.verticalCenter: parent.verticalCenter
-        iconName: "weather-clear-night-symbolic"
+        iconName: "moon"
         title: i18n("Focus")
         subtitle: tile.focusBackend ? tile.focusBackend.subtitle : ""
         checked: tile.on

@@ -40,7 +40,7 @@ GlassTile {
                     anchors.centerIn: parent
                     width: Math.round(parent.width * 0.5)
                     height: width
-                    source: "folder-music-symbolic"
+                    source: Icons.src("music")
                     isMask: true
                     color: Tokens.textSecondary
                 }
@@ -90,7 +90,7 @@ GlassTile {
 
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
-                iconName: "media-skip-backward-symbolic"
+                iconName: "backward"
                 enabled: tile.hasPlayer && tile.media.canGoPrevious
                 accessibleName: i18n("Previous track")
                 onClicked: tile.media.previous()
@@ -98,13 +98,13 @@ GlassTile {
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
                 size: Tokens.px(40)
-                iconName: tile.hasPlayer && tile.media.playing ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"
+                iconName: tile.hasPlayer && tile.media.playing ? "pause" : "play"
                 accessibleName: tile.hasPlayer && tile.media.playing ? i18n("Pause") : i18n("Play")
                 onClicked: tile.media.playPause()
             }
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
-                iconName: "media-skip-forward-symbolic"
+                iconName: "forward"
                 enabled: tile.hasPlayer && tile.media.canGoNext
                 accessibleName: i18n("Next track")
                 onClicked: tile.media.next()
@@ -122,7 +122,7 @@ GlassTile {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Tokens.px(32)
             height: width
-            source: "folder-music-symbolic"
+            source: Icons.src("music")
             isMask: true
             color: Tokens.textSecondary
         }

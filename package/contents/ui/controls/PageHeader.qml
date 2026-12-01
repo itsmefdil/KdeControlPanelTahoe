@@ -17,7 +17,7 @@ RowLayout {
     spacing: Tokens.spacing
 
     IconButton {
-        iconName: "go-previous-symbolic"
+        iconName: "chevron-left"
         size: Tokens.px(28)
         accessibleName: i18n("Back")
         onClicked: header.back()

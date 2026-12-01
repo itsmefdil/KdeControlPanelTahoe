@@ -59,8 +59,7 @@ PageFrame {
 
             ListRow {
                 width: parent.width
-                iconName: entry.model.ConnectionIcon
-                fallbackIcon: "network-wireless-symbolic"
+                iconName: Icons.network(entry.model.ConnectionIcon)
                 title: entry.model.Name
                 subtitle: entry.active ? i18n("Connected")
                         : entry.activating ? i18n("Connecting…")
@@ -84,7 +83,7 @@ PageFrame {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: entry.active
                     size: Tokens.px(26)
-                    iconName: "network-disconnect-symbolic"
+                    iconName: "close"
                     accessibleName: i18n("Disconnect")
                     onClicked: page.backend.disconnect(entry.model)
                 }

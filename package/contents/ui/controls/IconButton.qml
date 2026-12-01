@@ -43,7 +43,7 @@ Item {
         anchors.centerIn: parent
         width: Math.round(control.size * control.iconRatio)
         height: width
-        source: control.iconName
+        source: Icons.src(control.iconName)
         isMask: true
         color: control.iconColor
         scale: mouse.pressed ? 0.85 : 1

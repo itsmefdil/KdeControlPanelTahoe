@@ -16,13 +16,6 @@ PageFrame {
     footerText: i18n("Bluetooth Settings…")
     onFooterClicked: backend.openSettings()
 
-    function deviceIcon(icon) {
-        if (!icon) {
-            return "network-bluetooth-symbolic";
-        }
-        return icon.endsWith("-symbolic") ? icon : icon + "-symbolic";
-    }
-
     SectionLabel {
         width: page.contentWidth
         text: i18n("My Devices")
@@ -47,8 +40,7 @@ PageFrame {
 
         visible: model.Paired && model.Connected === wantConnected
         width: page.contentWidth
-        iconName: page.deviceIcon(model.Icon)
-        fallbackIcon: "network-bluetooth-symbolic"
+        iconName: Icons.device(model.Icon, "bluetooth")
         title: model.Name
         subtitle: model.Connecting ? i18n("Connecting…")
                 : model.Disconnecting ? i18n("Disconnecting…")
@@ -63,7 +55,7 @@ PageFrame {
     ListRow {
         width: page.contentWidth
         visible: page.backend.enabled
-        iconName: "list-add-symbolic"
+        iconName: "plus"
         title: i18n("Pair New Device…")
         emphasized: false
         onClicked: page.backend.pairNewDevice()

@@ -30,7 +30,7 @@ PageFrame {
 
             TahoeSlider {
                 width: parent.width
-                iconName: "brightness-high-symbolic"
+                iconName: "sun"
                 accessibleName: i18n("Brightness of %1", modelData.label)
                 value: modelData.percent
                 onMoved: page.backend.setDisplayBrightness(modelData.displayName, value)
@@ -48,7 +48,7 @@ PageFrame {
 
     ListRow {
         width: page.contentWidth
-        iconName: "contrast-symbolic"
+        iconName: "contrast"
         title: i18n("Dark Mode")
         subtitle: page.backend.darkMode ? page.backend.darkScheme : page.backend.lightScheme
         active: page.backend.darkMode
@@ -58,7 +58,7 @@ PageFrame {
     ListRow {
         width: page.contentWidth
         visible: page.backend.nightLightAvailable
-        iconName: "redshift-status-on-symbolic"
+        iconName: "night-shift"
         title: i18n("Night Light")
         subtitle: !page.backend.nightLightConfigured ? i18n("Not set up — open settings")
                 : page.backend.nightLight ? i18n("On")

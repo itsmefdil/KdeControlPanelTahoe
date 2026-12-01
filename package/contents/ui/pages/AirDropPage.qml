@@ -35,8 +35,7 @@ PageFrame {
             readonly property bool reachable: page.backend.isReachable(model.status)
 
             width: page.contentWidth
-            iconName: model.iconName
-            fallbackIcon: "smartphone-symbolic"
+            iconName: Icons.device(model.iconName, "phone")
             title: model.name
             subtitle: reachable ? i18n("Nearby") : i18n("Not reachable")
             active: reachable
@@ -46,7 +45,7 @@ PageFrame {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: deviceRow.reachable
                 size: Tokens.px(26)
-                iconName: "find-location-symbolic"
+                iconName: "bell"
                 accessibleName: i18n("Ring %1", deviceRow.model.name)
                 onClicked: page.backend.ring(deviceRow.model.deviceId)
             }
@@ -54,7 +53,7 @@ PageFrame {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: deviceRow.reachable
                 size: Tokens.px(26)
-                iconName: "document-send-symbolic"
+                iconName: "send"
                 accessibleName: i18n("Send files to %1", deviceRow.model.name)
                 onClicked: page.backend.sendFiles(deviceRow.model.deviceId)
             }

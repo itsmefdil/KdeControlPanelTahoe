@@ -56,7 +56,7 @@ PageFrame {
                     anchors.centerIn: parent
                     width: Math.round(parent.width * 0.45)
                     height: width
-                    source: "folder-music-symbolic"
+                    source: Icons.src("music")
                     isMask: true
                     color: Tokens.textSecondary
                 }
@@ -166,7 +166,7 @@ PageFrame {
 
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
-                iconName: "media-skip-backward-symbolic"
+                iconName: "backward"
                 enabled: page.backend.canGoPrevious
                 accessibleName: i18n("Previous track")
                 onClicked: page.backend.previous()
@@ -174,13 +174,13 @@ PageFrame {
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
                 size: Tokens.px(48)
-                iconName: page.backend.playing ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"
+                iconName: page.backend.playing ? "pause" : "play"
                 accessibleName: page.backend.playing ? i18n("Pause") : i18n("Play")
                 onClicked: page.backend.playPause()
             }
             IconButton {
                 anchors.verticalCenter: parent.verticalCenter
-                iconName: "media-skip-forward-symbolic"
+                iconName: "forward"
                 enabled: page.backend.canGoNext
                 accessibleName: i18n("Next track")
                 onClicked: page.backend.next()
@@ -206,8 +206,7 @@ PageFrame {
             required property int index
             visible: !model.isMultiplexer && playerList.realPlayers > 1
             width: page.contentWidth
-            iconName: model.desktopEntry || model.iconName
-            fallbackIcon: "folder-music-symbolic"
+            iconName: "music"
             title: model.identity
             subtitle: model.track || ""
             active: model.container === page.backend.player
@@ -226,7 +225,7 @@ PageFrame {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Tokens.px(40)
             height: width
-            source: "folder-music-symbolic"
+            source: Icons.src("music")
             isMask: true
             color: Tokens.textSecondary
         }

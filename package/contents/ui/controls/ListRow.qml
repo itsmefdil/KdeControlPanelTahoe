@@ -9,7 +9,7 @@ Item {
     id: row
 
     property string iconName
-    property string fallbackIcon: "question-symbolic"
+    property string fallbackIcon: "device"
     property string title
     property string subtitle
     property bool active: false
@@ -66,8 +66,7 @@ Item {
             anchors.centerIn: parent
             width: Math.round(parent.width * 0.55)
             height: width
-            source: row.iconName
-            fallback: row.fallbackIcon
+            source: Icons.src(row.iconName || row.fallbackIcon)
             isMask: true
             color: row.active ? Tokens.iconOn : Tokens.textColor
         }

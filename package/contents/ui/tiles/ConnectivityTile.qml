@@ -32,7 +32,7 @@ GlassTile {
             id: wifiRow
             width: parent.width
             visible: tile.network && tile.network.available
-            iconName: "network-wireless-symbolic"
+            iconName: "wifi"
             title: i18n("Wi-Fi")
             subtitle: !tile.network ? ""
                     : !tile.network.enabled ? i18n("Off")
@@ -47,7 +47,7 @@ GlassTile {
             id: btRow
             width: parent.width
             visible: tile.bluetooth && tile.bluetooth.available
-            iconName: "network-bluetooth-symbolic"
+            iconName: "bluetooth"
             title: i18n("Bluetooth")
             subtitle: !tile.bluetooth ? ""
                     : !tile.bluetooth.enabled ? i18n("Off")
@@ -62,7 +62,7 @@ GlassTile {
             id: airdropRow
             width: parent.width
             visible: tile.kdeconnect && tile.kdeconnect.available
-            iconName: "kdeconnect-symbolic"
+            iconName: "airdrop"
             title: i18n("AirDrop")
             subtitle: !tile.kdeconnect ? ""
                     : tile.kdeconnect.reachableCount > 0

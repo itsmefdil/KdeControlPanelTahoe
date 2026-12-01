@@ -43,7 +43,7 @@ GlassTile {
             anchors.verticalCenter: parent.verticalCenter
             width: Tokens.px(14)
             height: width
-            source: "go-next-symbolic"
+            source: Icons.src("chevron-right")
             isMask: true
             color: Tokens.textSecondary
             visible: tile.pageName.length > 0

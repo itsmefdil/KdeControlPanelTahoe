@@ -125,7 +125,7 @@ Item {
     IconTile {
         id: stage
         width: Tokens.span(1); height: Tokens.span(1)
-        iconName: "window-duplicate-symbolic"
+        iconName: "stage-manager"
         title: i18n("Stage Manager")
         onClicked: {
             // Close the popup first so the effect is not covered by it.
@@ -138,7 +138,7 @@ Item {
     IconTile {
         id: mirror
         width: Tokens.span(1); height: Tokens.span(1)
-        iconName: "preferences-desktop-display-randr-symbolic"
+        iconName: "screen-mirroring"
         title: i18n("Screen Mirroring")
         onClicked: {
             grid.closeRequested();
@@ -151,7 +151,7 @@ Item {
         id: display
         width: Tokens.span(4); height: Tokens.span(1)
         title: i18n("Display")
-        iconName: "brightness-high-symbolic"
+        iconName: "sun"
         pageName: grid.backends.display ? "display" : ""
         enabled: !!grid.backends.display && grid.backends.display.available
         value: grid.backends.display ? grid.backends.display.brightness : 0
@@ -165,10 +165,7 @@ Item {
         readonly property QtObject b: grid.backends.sound
         width: Tokens.span(4); height: Tokens.span(1)
         title: i18n("Sound")
-        iconName: !b || b.muted || b.volume <= 0 ? "audio-volume-muted-symbolic"
-                : b.volume < 34 ? "audio-volume-low-symbolic"
-                : b.volume < 67 ? "audio-volume-medium-symbolic"
-                : "audio-volume-high-symbolic"
+        iconName: Icons.volume(b ? b.volume : 0, !b || b.muted)
         pageName: b ? "sound" : ""
         enabled: !!b && b.available
         value: !b || b.muted ? 0 : b.volume

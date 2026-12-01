@@ -14,30 +14,9 @@ PageFrame {
     footerText: i18n("Sound Settings…")
     onFooterClicked: backend.openSettings()
 
-    function volumeIcon(percent, muted) {
-        return muted || percent <= 0 ? "audio-volume-muted-symbolic"
-             : percent < 34 ? "audio-volume-low-symbolic"
-             : percent < 67 ? "audio-volume-medium-symbolic"
-             : "audio-volume-high-symbolic";
-    }
-
-    function outputIcon(iconName, formFactor) {
-        if (iconName && iconName.length > 0) {
-            return iconName.endsWith("-symbolic") ? iconName : iconName + "-symbolic";
-        }
-        switch (formFactor) {
-        case "headset":
-        case "headphone":
-        case "hands-free":
-            return "audio-headphones-symbolic";
-        default:
-            return "audio-speakers-symbolic";
-        }
-    }
-
     TahoeSlider {
         width: page.contentWidth
-        iconName: page.volumeIcon(page.backend.volume, page.backend.muted)
+        iconName: Icons.volume(page.backend.volume, page.backend.muted)
         accessibleName: i18n("Volume")
         enabled: page.backend.available
         value: page.backend.muted ? 0 : page.backend.volume
@@ -55,7 +34,7 @@ PageFrame {
         delegate: ListRow {
             required property var model
             width: page.contentWidth
-            iconName: page.outputIcon(model.IconName, model.FormFactor)
+            iconName: Icons.device((model.IconName || "") + " " + (model.FormFactor || ""), "speaker")
             title: model.Description
             active: model.PulseObject === page.backend.sink
             onClicked: page.backend.setDefaultOutput(model.PulseObject)
@@ -80,7 +59,7 @@ PageFrame {
             readonly property string appName: model.Client && model.Client.name ? model.Client.name : model.Name
             readonly property string appIcon: {
                 const props = stream && stream.properties ? stream.properties : {};
-                return model.IconName || props["application.icon_name"] || "folder-music-symbolic";
+                return model.IconName || props["application.icon_name"] || "";
             }
 
             width: page.contentWidth
@@ -93,7 +72,10 @@ PageFrame {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Tokens.px(24)
                 height: width
-                source: streamRow.appIcon
+                // Application logos stay colored (theme icon); the bundled glyph is the fallback.
+                source: streamRow.appIcon || Icons.src("music")
+                isMask: !streamRow.appIcon
+                color: Tokens.textColor
             }
 
             PC3.Label {
